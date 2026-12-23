@@ -1,0 +1,76 @@
+/* ============================================================================
+   DAR JELLABA (دار الجلابة) — TOKENS
+   Palette crème / encre / terre cuite dorée · Bodoni Moda · Syne · Manrope
+   ========================================================================== */
+
+:root {
+  /* Scènes claires */
+  --bg-canvas: #f2ece3;
+  --bg-surface: #e9e1d3;
+  --bg-elevated: #f8f4ed;
+  --bg-ink: #121110;
+  --bg-ink-soft: #1c1a18;
+
+  --ink-primary: #1b1814;
+  --ink-secondary: #4c443a;
+  --ink-soft: #685f54;
+  --ink-muted: #736858;
+
+  /* Accent terre cuite dorée */
+  --accent: #a47c3c;
+  --accent-deep: #7d5a25;
+  --accent-soft: #c9a568;
+
+  /* Scènes sombres */
+  --night: #121110;
+  --night-soft: #1c1a18;
+  --on-dark: #f3eee6;
+  --on-dark-soft: #bdb2a2;
+  --on-dark-muted: #8d8375;
+  --accent-dark: #d6b47c;
+
+  /* Hairlines */
+  --line: rgba(27, 24, 20, 0.12);
+  --line-strong: rgba(27, 24, 20, 0.26);
+  --line-gold: rgba(164, 124, 60, 0.5);
+  --line-dark: rgba(243, 238, 230, 0.14);
+  --line-gold-dark: rgba(214, 180, 124, 0.42);
+
+  /* Typographie */
+  --font-display: 'Bodoni Moda', 'Times New Roman', serif;
+  --font-grotesk: 'Syne', 'Manrope', sans-serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ar: 'Amiri', 'Traditional Arabic', serif;
+
+  --text-hero: clamp(3rem, 7.6vw, 7.4rem);
+  --text-h2: clamp(2.3rem, 5vw, 4.9rem);
+  --text-h3: clamp(1.6rem, 2.6vw, 2.35rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-xs: 0.78rem;
+  --text-label: 0.72rem;
+
+  /* Espacement & grille */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad: clamp(4.5rem, 9vw, 9rem);
+  --header-h: 72px;
+
+  /* Rayons */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-arch: 999px 999px 16px 16px;
+  --radius-pill: 999px;
+
+  /* Mouvement */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-crisp: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 750ms;
+
+  /* Couches */
+  --z-header: 40;
+  --z-drawer: 80;
+  --z-modal: 100;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Dar Jellaba">
+  <rect width="64" height="64" rx="14" fill="#1C1714"/>
+  <path d="M32 9C20.5 15.2 12 24.4 12 37.5V53H52V37.5C52 24.4 43.5 15.2 32 9Z" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 15.5C23.4 20.4 17.5 27.6 17.5 37.5V47.5H46.5V37.5C46.5 27.6 40.6 20.4 32 15.5Z" fill="none" stroke="#E8C986" stroke-width="1.15"/>
+  <g transform="translate(32, 34)">
+    <rect x="-6.5" y="-6.5" width="13" height="13" fill="none" stroke="#E8C986" stroke-width="1.6"/>
+    <rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)" fill="none" stroke="#E8C986" stroke-width="1.6"/>
+    <circle cx="0" cy="0" r="2.4" fill="#C45A38"/>
+  </g>
+</svg>

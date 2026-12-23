@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" width="260" height="56" role="img" aria-label="Dar Jellaba">
+  <!-- Moroccan arch + 8-point khatam star emblem -->
+  <g transform="translate(4, 4)">
+    <path d="M24 2C13 8 4 17 4 30V45H44V30C44 17 35 8 24 2Z" fill="none" stroke="#1C1714" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M24 7.5C15.5 12.2 9 19.5 9 30V40H39V30C39 19.5 32.5 12.2 24 7.5Z" fill="none" stroke="#C8963E" stroke-width="1"/>
+    <!-- 8-point star (khatam) -->
+    <g transform="translate(24, 27)">
+      <rect x="-5.5" y="-5.5" width="11" height="11" fill="none" stroke="#1E4E8C" stroke-width="1.35"/>
+      <rect x="-5.5" y="-5.5" width="11" height="11" transform="rotate(45)" fill="none" stroke="#1E4E8C" stroke-width="1.35"/>
+      <circle cx="0" cy="0" r="1.9" fill="#C45A38"/>
+    </g>
+    <line x1="16" y1="45" x2="32" y2="45" stroke="#C8963E" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <!-- Editorial wordmark -->
+  <text x="62" y="30" fill="#1C1714" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="600" letter-spacing="0.06em" textLength="190" lengthAdjust="spacingAndGlyphs">DAR JELLABA</text>
+  <text x="63" y="45" fill="#6E4730" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.32em" textLength="174" lengthAdjust="spacingAndGlyphs">MAISON MAROCAINE · FÈS</text>
+</svg>
