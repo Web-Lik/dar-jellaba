@@ -24,6 +24,8 @@ export const BRAND = {
   whatsappRaw: '212600000000',
   whatsappDisplay: '+212 6XX XXXXXX',
   isDemoNumber: true,
+  // Numéro WhatsApp de Web Lik (bouton agence)
+  agencyWhatsappRaw: '212619529213',
   currency: { fr: 'DH', ar: 'د.م.' },
   socials: {
     instagram: 'https://instagram.com/darjellaba.ma',
@@ -81,7 +83,10 @@ export const UI = {
   addedToast: { fr: 'ajoutée à la sélection', ar: 'أُضيفت إلى السلّة' },
   emptyToast: { fr: 'Ajoutez d’abord une pièce à votre sélection', ar: 'أضف قطعة إلى السلّة أولاً' },
   langSwitchLabel: { fr: 'Basculer en arabe', ar: 'التبديل إلى الفرنسية' },
+  agencyLabel: { fr: 'Tu veux un site comme ça ?', ar: 'بغيتي موقع بحال هادا؟' },
 };
+
+export const AGENCY_MESSAGE = "Bonjour Web Lik, j'ai vu le site démo Dar Jellaba et je veux un site comme ça.";
 
 export const CATEGORIES = [
   { id: 'all', label: { fr: 'Tout', ar: 'الكل' } },

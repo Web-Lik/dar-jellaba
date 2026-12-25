@@ -546,6 +546,11 @@ function buildApp() {
       <span class="wa-float-count" id="waFloatCount" hidden>0</span>
     </a>
 
+    <a class="agency-pill" id="agencyPill" href="https://wa.me/${escapeHtml(B.agencyWhatsappRaw)}?text=${encodeURIComponent(D.AGENCY_MESSAGE)}" target="_blank" rel="noopener noreferrer">
+      <span class="agency-pill-dot" aria-hidden="true"></span>
+      <span class="agency-pill-label">${escapeHtml(t(U.agencyLabel))}</span>
+    </a>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   `;
 }

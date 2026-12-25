@@ -2767,6 +2767,67 @@ h1, h2, h3, h4 {
   animation: none;
 }
 
+/* ============================================================================
+   BOUTON AGENCE WEB LIK
+   ========================================================================== */
+.agency-pill {
+  position: fixed;
+  inset-inline-start: 16px;
+  inset-block-end: 16px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 8px 24px rgba(31, 27, 22, 0.12);
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.agency-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.agency-pill:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+.agency-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.agency-pill-label {
+  unicode-bidi: isolate;
+}
+
+html[lang='ar'] .agency-pill {
+  font-size: var(--text-small);
+}
+
+/* En arabe, la pastille partage le coin bas-droite avec le bouton WhatsApp :
+   seule la pastille monte, d'une valeur fixe, pour ne pas le recouvrir. */
+html[dir='rtl'] .agency-pill {
+  inset-block-end: 76px;
+}
+
 /* Focus sur fond sombre */
 .site-header :focus-visible,
 .hero :focus-visible,
