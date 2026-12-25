@@ -1892,7 +1892,7 @@ h1, h2, h3, h4 {
 }
 
 /* ============================================================================
-   TAGLINE — phrase révélée au scroll + 3 usages
+   MATIÈRES — titre révélé au scroll + 3 faits simples
    ========================================================================== */
 .tagline {
   background: var(--bg-canvas);
@@ -1971,89 +1971,6 @@ h1, h2, h3, h4 {
   }
 
   .use + .use {
-    border-inline-start: 1px solid var(--line);
-    padding-inline-start: 28px;
-  }
-}
-
-/* ============================================================================
-   AVIS — trois retours sur filets
-   ========================================================================== */
-.reviews {
-  background: var(--bg-surface);
-  padding-block: var(--section-pad);
-}
-
-.reviews-head {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: clamp(32px, 4vw, 48px);
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  border-top: 1px solid var(--line-strong);
-}
-
-.review-card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.review-quote {
-  font-family: var(--font-display);
-  font-size: var(--text-h3);
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--ink-primary);
-  flex: 1;
-}
-
-.review-meta {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: var(--text-small);
-}
-
-.review-author {
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.review-city {
-  color: var(--ink-muted);
-  font-size: var(--text-small);
-}
-
-.review-product {
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--ink-muted);
-  text-align: end;
-}
-
-@media (min-width: 768px) {
-  .reviews-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .review-card {
-    border-bottom: 0;
-    padding: 28px 0;
-  }
-
-  .review-card + .review-card {
     border-inline-start: 1px solid var(--line);
     padding-inline-start: 28px;
   }
@@ -2920,7 +2837,6 @@ html[lang='ar'] :where(
   .step-title,
   .matiere-item-title,
   .use-title,
-  .review-quote,
   .modal-title,
   .drawer-title,
   .cart-item-name

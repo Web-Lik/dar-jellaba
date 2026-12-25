@@ -19,7 +19,7 @@ Système visuel de la vitrine **Web Lik**. Refonte du 25 décembre 2026 : palett
 | Token | Valeur | Rôle |
 | --- | --- | --- |
 | `--bg-canvas` | `#f4efe6` | Papier chaud (fond principal) |
-| `--bg-surface` | `#ebe4d7` | Bandeaux, avis, zones secondaires |
+| `--bg-surface` | `#ebe4d7` | Bandeaux, étapes paires, zones secondaires |
 | `--bg-elevated` | `#faf7f1` | Tiroir sélection, panneau produit |
 | `--ink-primary` | `#1f1b16` | Titres et texte principal |
 | `--ink-secondary` | `#3a342c` | Descriptions |
@@ -81,19 +81,18 @@ Règles :
 5. **Matière** — scène sombre épinglée, photo en arche, 4 repères, mots qui changent au scroll.
 6. **Planche** — sur papier : sur-titre, titre, texte, bouton « Voir le dessin à l’encre » ; photo et dessin à l’encre sous le pointeur. Pas de bouton « Rejouer ».
 7. **Atelier** — paysage à l’encre tracé une seule fois à l’entrée (sans bouton rejouer), puis 3 étapes alternées (texte + photo en arche + chiffres clés).
-8. **Tagline** — phrase révélée mot par mot + 3 usages.
-9. **Avis** — 3 retours clients sur filets.
-10. **Commande** — 3 lignes numérotées + bouton WhatsApp.
-11. **Finale** — arche, titre, bouton, crédit « موقع تجريبي / Site de démonstration » avec le petit logo Web Lik.
-12. **Panneau produit** — photo, nom, prix, description, pastilles de couleur, tailles S–XL, ajout à la sélection ; fermeture par bouton ou Échap.
-13. **Tiroir sélection** — lignes produit, quantité +/−, retrait, total, champs nom/ville, bouton WhatsApp. Le lien WhatsApp reprend le message de commande complet.
+8. **Matières** — titre court révélé mot par mot + 3 faits simples : lin, coton, laine (une phrase concrète chacun).
+9. **Commande** — 3 lignes numérotées + bouton WhatsApp.
+10. **Finale** — arche, titre, bouton, crédit « موقع تجريبي / Site de démonstration » avec le petit logo Web Lik.
+11. **Panneau produit** — photo, nom, prix, description, pastilles de couleur, tailles S–XL, ajout à la sélection ; fermeture par bouton ou Échap.
+12. **Tiroir sélection** — lignes produit, quantité +/−, retrait, total, champs nom/ville, bouton WhatsApp. Le lien WhatsApp reprend le message de commande complet.
 
 ---
 
 ## 6. Mouvement — règles
 
 **Autorisé**
-- Révélations au scroll (`setupReveals`), titres découpés en lignes, compteurs, tagline mot par mot.
+- Révélations au scroll (`setupReveals`), titres découpés en lignes, compteurs, titre Matières mot par mot.
 - Épinglage du rail Collection et de la scène Matière (≥ 768 px).
 - Dessin à l’encre de la Planche (sous le pointeur / au bouton / au toucher) et paysage de l’Atelier tracé une fois à l’entrée.
 - Diaporama du hero **manuel uniquement** (points, flèches, clavier, balayage).

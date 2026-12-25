@@ -12,12 +12,12 @@ export const BRAND = {
   name: { fr: 'Dar Jellaba', ar: 'دار الجلابة' },
   tagline: {
     fr: 'Djellabas, caftans et babouches cousus main à Fès',
-    ar: 'جلابات وقفاطين وبلاغات مخيطة باليد في فاس',
+    ar: 'جلابات وقفاطين وبلغ مخيطة باليد في فاس',
   },
   city: { fr: 'Fès', ar: 'فاس' },
   address: {
-    fr: '14, Derb El Glaoui, Médina de Fès',
-    ar: 'درب الكلاوي 14، مدينة فاس العتيقة',
+    fr: 'Fès, Maroc',
+    ar: 'فاس، المغرب',
   },
   email: 'bonjour@darjellaba.ma',
   // Numéro de démonstration (à remplacer par le vrai numéro client)
@@ -36,23 +36,22 @@ export const BRAND = {
 export const UI = {
   navCollection: { fr: 'La collection', ar: 'المجموعة' },
   navAtelier: { fr: 'L’atelier', ar: 'الورشة' },
-  navReviews: { fr: 'Avis', ar: 'التقييمات' },
   navOrder: { fr: 'Commander', ar: 'اطلب' },
   switchLang: { fr: 'FR', ar: 'ع' },
   switchLangLong: { fr: 'Français', ar: 'العربية' },
   selection: { fr: 'Sélection', ar: 'السلة' },
   openSelection: { fr: 'Ouvrir ma sélection', ar: 'افتح السلة' },
   menu: { fr: 'Menu', ar: 'القائمة' },
-  close: { fr: 'Fermer', ar: 'سد' },
+  close: { fr: 'Fermer', ar: 'إغلاق' },
   seeCollection: { fr: 'Voir la collection', ar: 'تصفّح المجموعة' },
   orderWhatsApp: { fr: 'Commander sur WhatsApp', ar: 'اطلب على واتساب' },
   seePieces: { fr: 'Voir les pièces', ar: 'تصفّح القطع' },
   prevPiece: { fr: 'Pièce précédente', ar: 'القطعة السابقة' },
   nextPiece: { fr: 'Pièce suivante', ar: 'القطعة التالية' },
-  choosePiece: { fr: 'Choisir une pièce', ar: 'اختار قطعة' },
+  choosePiece: { fr: 'Choisir une pièce', ar: 'اختر قطعة' },
   heroGroup: { fr: 'Pièces phares', ar: 'قطع مميزة' },
   slideOf: { fr: 'sur', ar: 'من' },
-  scrollCollection: { fr: 'Descendre vers la collection', ar: 'نزل للمجموعة' },
+  scrollCollection: { fr: 'Descendre vers la collection', ar: 'انزل إلى المجموعة' },
   railHint: { fr: 'Défilez pour parcourir', ar: 'اكتشف المزيد' },
   filterBy: { fr: 'Filtrer par catégorie', ar: 'رشّح حسب الفئة' },
   quickView: { fr: 'Voir la pièce', ar: 'عرض القطعة' },
@@ -67,7 +66,6 @@ export const UI = {
   addToSelectionAria: { fr: 'à ma sélection', ar: 'للسلة' },
   order: { fr: 'Commander', ar: 'اطلب' },
   orderAria: { fr: 'sur WhatsApp', ar: 'على واتساب' },
-  ratingOf: { fr: 'étoiles sur 5', ar: 'من 5 في التقييم' },
   bagAria: { fr: 'Ouvrir ma sélection', ar: 'افتح سلّتي' },
   drawerTitle: { fr: 'Ma sélection', ar: 'سلّتي' },
   drawerEmpty: { fr: 'Votre sélection est vide.', ar: 'سلّتك فارغة.' },
@@ -227,9 +225,9 @@ export const PLATE = {
   hintFine: { fr: 'Déplacez le pointeur sur la photo', ar: 'حرّك المؤشر على الصورة' },
   hintTouch: { fr: 'Touchez la photo pour voir le dessin', ar: 'المس الصورة لعرض الرسم' },
   toggleOn: { fr: 'Voir le dessin à l’encre', ar: 'عرض الرسم بالحبر' },
-  toggleOff: { fr: 'Revoir la photo', ar: 'إرجاع الصورة' },
+  toggleOff: { fr: 'Revoir la photo', ar: 'العودة إلى الصورة' },
   captionA: { fr: 'Planche 01 · Djellaba Majorelle, crêpe de soie', ar: 'لوحة 01 · جلابة ماجوريل، كريب الحرير' },
-  captionB: { fr: '42 h de travail en moyenne', ar: '42 ساعة خدمة في المعدل' },
+  captionB: { fr: '42 h de travail en moyenne', ar: '42 ساعة عمل في المعدل' },
   alt: {
     fr: 'Djellaba Majorelle bleue portée sous une arche : sfifa dorée, aakad et broderie au col',
     ar: 'جلابة ماجوريل زرقاء تحت قوس: سفيفة ذهبية، عقاد وتطريز في الرقبة',
@@ -250,7 +248,7 @@ export const INK_INTRO = {
   titleA: { fr: 'De la matière', ar: 'من القماش' },
   joiner: { fr: 'à la ', ar: 'حتى ' },
   titleB: { fr: 'pièce finie', ar: 'القطعة النهائية' },
-  replay: { fr: 'Rejouer le dessin', ar: 'عاود الرسم' },
+  replay: { fr: 'Rejouer le dessin', ar: 'إعادة الرسم' },
   note: { fr: 'Fès, médina · vue de l’atelier', ar: 'فاس، المدينة العتيقة · من الورشة' },
 };
 
@@ -260,12 +258,12 @@ export const STEPS = [
     title: { fr: 'Le tissu', ar: 'القماش' },
     text: {
       fr: 'Crêpe de soie pour les femmes, lin lavé pour l’été, laine marocaine peignée pour l’hiver. Trois matières, choisies pour respirer et durer.',
-      ar: 'كريب الحرير للنساء، كتان مغسول للصيف، وصوف مغربي ممشط للشتاء. ثلاث مواد، مختارة للتدوم والبقاء.',
+      ar: 'كريب الحرير للنساء، كتان مغسول للصيف، وصوف مغربي ممشط للشتاء. ثلاث مواد، مختارة لتسمح بالتهوية وتدوم.',
     },
     image: 'images/fabrics.jpg',
     alt: {
       fr: 'Coupons de lin terre cuite, crêpe ivoire et bleu Majorelle avec galons sfifa et boutons aakad sur pierre',
-      ar: 'قطع كتان بلون الطين، كريب عاجي وأزرق ماجوريل مع شرايط سفيفة وعقاد على الحجر',
+      ar: 'قطع كتان بلون الطين، كريب عاجي وأزرق ماجوريل مع شرائط سفيفة وعقاد على الحجر',
     },
     facts: [
       { value: '3', numeric: 3, suffix: '', label: { fr: 'matières : soie, lin, laine', ar: 'مواد: حرير، كتان، صوف' } },
@@ -277,7 +275,7 @@ export const STEPS = [
     title: { fr: 'La sfifa', ar: 'السفيفة' },
     text: {
       fr: 'Chaque galon est tressé et chaque bouton noué à l’aiguille. Une pièce brodée demande 42 heures de travail en moyenne.',
-      ar: 'كل شريط يُضفَر وكل عقادة تُربَط بالإبرة. القطعة المطرّزة تتطلب 42 ساعة عمل في المعدل.',
+      ar: 'كل شريط يُضفَر وكل عقدة تُربَط بالإبرة. القطعة المطرّزة تتطلب 42 ساعة عمل في المعدل.',
     },
     image: 'images/atelier.jpg',
     alt: {
@@ -285,7 +283,7 @@ export const STEPS = [
       ar: 'معلّم يخيط شريط سفيفة ذهبي على قماش أزرق في ورشة فاس',
     },
     facts: [
-      { value: '42', numeric: 42, suffix: { fr: ' h', ar: ' ساعة' }, label: { fr: 'de travail par pièce brodée', ar: 'خدمة لكل قطعة مطرّزة' } },
+      { value: '42', numeric: 42, suffix: { fr: ' h', ar: ' ساعة' }, label: { fr: 'de travail par pièce brodée', ar: 'عمل لكل قطعة مطرّزة' } },
       { value: '18', numeric: 18, suffix: '', label: { fr: 'artisans et maâlems partenaires', ar: 'صانع ومعلّم شريك معنا' } },
     ],
   },
@@ -294,7 +292,7 @@ export const STEPS = [
     title: { fr: 'La coupe', ar: 'القصّة' },
     text: {
       fr: 'Coupes droites, manches longues, tombé net. Chaque pièce est contrôlée avant l’envoi et livrée en 48 h partout au Maroc.',
-      ar: 'قِصاص مستقيمة، أكمام طويلة، وسقوط أنيق. تُفحَص كل قطعة قبل الإرسال، وتصل في 48 ساعة إلى كل المغرب.',
+      ar: 'قصّات مستقيمة، وأكمام طويلة، وانسدال أنيق. تُفحَص كل قطعة قبل الإرسال، وتصل في 48 ساعة إلى كل المغرب.',
     },
     image: 'images/djellaba-sable.jpg',
     alt: {
@@ -323,26 +321,23 @@ export const SECTIONS = {
   matiere: {
     eyebrow: { fr: 'La matière', ar: 'المادة' },
   },
-  reviews: {
-    heading: { fr: 'Trois commandes,<br /><em>trois retours</em>', ar: 'ثلاث طلبات،<br /><em>ثلاث شهادات</em>' },
-  },
   order: {
     eyebrow: { fr: 'Commande', ar: 'الطلب' },
     heading: { fr: 'Une pièce vous plaît&nbsp;?<br /><em>Un message suffit.</em>', ar: 'هل أعجبتك قطعة؟<br /><em>رسالة واحدة تكفي.</em>' },
     text: {
       fr: 'Pas de paiement en ligne. On répond du lundi au samedi, de 10 h à 19 h 30.',
-      ar: 'لا دفع عبر الإنترنت. نجيب عن رسائلكم من الاثنين إلى السبت، من الساعة 10 صباحاً حتى 7:30 مساءً.',
+      ar: 'لا دفع عبر الإنترنت. نجيب عن رسائلكم من الاثنين إلى السبت، من الساعة 10 صباحاً حتى السابعة والنصف مساءً.',
     },
   },
   finale: {
     heading: { fr: 'Votre pièce<br /><em>vous attend</em>', ar: 'قطعتك<br /><em>بانتظارك</em>' },
     text: {
-      fr: '14, Derb El Glaoui, médina de Fès. Livraison en 48 h partout au Maroc, paiement à la livraison.',
-      ar: 'درب الكلاوي 14، مدينة فاس العتيقة. التوصيل في 48 ساعة إلى كل المغرب، والدفع عند التوصيل.',
+      fr: 'Fès, Maroc. Livraison en 48 h partout au Maroc, paiement à la livraison.',
+      ar: 'فاس، المغرب. التوصيل في 48 ساعة إلى كل المغرب، والدفع عند التوصيل.',
     },
     note: {
       fr: 'Site de démonstration. Prix, photos et numéro WhatsApp fictifs.',
-      ar: 'موقع تجريبي. الأثمنة والصور ورقم واتساب غير حقيقية.',
+      ar: 'موقع تجريبي. الأسعار والصور ورقم واتساب غير حقيقية.',
     },
     alt: {
       fr: 'Djellaba Nacre de Fès en crêpe ivoire portée devant une arche',
@@ -352,10 +347,10 @@ export const SECTIONS = {
   footer: {
     boutique: { fr: 'La boutique', ar: 'المتجر' },
     contact: { fr: 'Contact (démo)', ar: 'التواصل (تجريبي)' },
-    hours: { fr: 'Lun au sam · 10 h à 19 h 30', ar: 'من الاثنين إلى السبت · 10 صباحاً حتى 7:30 مساءً' },
+    hours: { fr: 'Lun au sam · 10 h à 19 h 30', ar: 'من الاثنين إلى السبت · من 10 صباحاً حتى السابعة والنصف مساءً' },
     desc: {
       fr: 'Djellabas femme et homme, caftans et babouches. Coupés et cousus en petites séries dans la médina de Fès.',
-      ar: 'جلابات للرجال والنساء، وقفاطين وبلاغات. تُقصّ وتُخاط بكميات صغيرة في مدينة فاس.',
+      ar: 'جلابات للرجال والنساء، وقفاطين وبلغ. تُقصّ وتُخاط بكميات صغيرة في مدينة فاس.',
     },
     rights: { fr: 'Marque fictive de démonstration', ar: 'علامة تجارية تجريبية' },
     made: { fr: 'Modèle vitrine conçu par', ar: 'موقع نموذجي من تصميم' },
@@ -392,31 +387,31 @@ export const ORDER_STEPS = [
    TAGLINE — phrase révélée mot par mot au scroll + 3 usages
    ========================================================================== */
 export const TAGLINE = {
-  eyebrow: { fr: 'Notre façon', ar: 'طريقتنا' },
+  eyebrow: { fr: 'Les matières', ar: 'المواد' },
   html: {
-    fr: 'Trois matières, <em>dix-huit artisans</em>, une pièce à la fois.',
-    ar: 'ثلاث مواد، <em>وثمانية عشر صانعاً</em>، وقطعة واحدة في كل مرة.',
+    fr: 'Les matières de <em>nos pièces</em>.',
+    ar: 'مواد <em>قطعنا</em>.',
   },
   uses: [
     {
-      title: { fr: 'Au bureau', ar: 'في العمل' },
+      title: { fr: 'Le lin', ar: 'الكتان' },
       text: {
-        fr: 'Nuit de Tanger en coton-lin, Argile d’Atlas en lin lavé. Coupe droite, tenue nette.',
-        ar: 'ليل طنجة في قطن وكتان، وطين الأطلس في كتان مغسول. قصة مستقيمة ووقفة مرتبة.',
+        fr: 'Lin lavé ou lin pur : une fibre légère et respirante, utilisée pour les pièces d’été.',
+        ar: 'الكتان المغسول أو الصافي: ليف خفيف يسمح بمرور الهواء، ويُستعمل في قطع الصيف.',
       },
     },
     {
-      title: { fr: 'Le vendredi', ar: 'يوم الجمعة' },
+      title: { fr: 'Le coton', ar: 'القطن' },
       text: {
-        fr: 'Olives de Meknès en mousseline doublée, Sable de Marrakech en lin pur.',
-        ar: 'زيتون مكناس في موسلين مبطّن، ورمال مراكش في كتان صافي.',
+        fr: 'Coton peigné ou mélangé au lin : doux et solide, pour les djellabas de tous les jours.',
+        ar: 'القطن الممشط أو الممزوج بالكتان: ناعم ومتين، ويُستعمل في جلابات كل يوم.',
       },
     },
     {
-      title: { fr: 'Les fêtes', ar: 'الأعياد' },
+      title: { fr: 'La laine', ar: 'الصوف' },
       text: {
-        fr: 'Nacre de Fès, Cèdre Royal, Caftan Velours Safran. Sur-mesure possible.',
-        ar: 'لؤلؤة فاس، أرز ملكي، وقفطان مخمل الزعفران. وعلى المقاس عند الطلب.',
+        fr: 'Laine marocaine peignée : chaude et dense, pour les djellabas d’hiver.',
+        ar: 'الصوف المغربي الممشط: دافئ وكثيف، ويُستعمل في جلابات الشتاء.',
       },
     },
   ],
@@ -484,7 +479,7 @@ export const PRODUCTS = [
     goodFor: { fr: 'quotidien, prière, hiver, grandes occasions', ar: 'كل يوم، الصلاة، الشتاء، والمناسبات الكبيرة' },
     longDesc: {
       fr: 'Djellabas homme en laine marocaine peignée, coton-lin indigo ou lin pur. Coupe droite, capuche, couture main discrète. Tailles S à XL, sur-mesure sur demande.',
-      ar: 'جلابات رجالية من الصوف المغربي الممشط، أو القطن والكتان النيلي، أو الكتان الصافي. قصة مستقيمة، كابوش، وخياطة يد مخفية. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
+      ar: 'جلابات رجالية من الصوف المغربي الممشط، أو القطن والكتان النيلي، أو الكتان الصافي. قصة مستقيمة، وقلنسوة، وخياطة يد مخفية. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
     },
     price: 850,
     image: 'images/djellaba-cedre.jpg',
@@ -522,7 +517,7 @@ export const PRODUCTS = [
     name: { fr: 'Caftan safran', ar: 'قفطان زعفراني' },
     shortDesc: { fr: 'Velours de soie safran, broderie maâlem dorée.', ar: 'مخمل حرير زعفراني، وتطريز المعلّم بالذهبي.' },
     goodFor: { fr: 'henné, mariages, réceptions', ar: 'الحنة، الأعراس، والاستقبالات' },
-    longDesc: { fr: 'Velours de soie couleur safran. Broderie maâlem dorée sur le plastron, les manches et le bas. Ceinture tressée assortie. Tailles S à XL, sur-mesure sur demande.', ar: 'مخمل حرير بلون الزعفران. تطريز المعلّم ذهبي على الصدر والأكمام والذيل. مضمة مضفورة من نفس القماش. المقاسات من S إلى XL، وعلى القياس عند الطلب.' },
+    longDesc: { fr: 'Velours de soie couleur safran. Broderie maâlem dorée sur le plastron, les manches et le bas. Ceinture tressée assortie. Tailles S à XL, sur-mesure sur demande.', ar: 'مخمل حرير بلون الزعفران. تطريز المعلّم ذهبي على الصدر والأكمام وأسفل القطعة. مضمة مضفورة من نفس القماش. المقاسات من S إلى XL، وعلى القياس عند الطلب.' },
     price: 1190,
     image: 'images/caftan-safran.jpg',
     fabric: { fr: 'Velours de soie', ar: 'مخمل الحرير' },
@@ -540,39 +535,6 @@ export const PRODUCTS = [
     fullImage: 'images/babouche-fassi.jpg',
     fabric: { fr: 'Cuir pleine fleur', ar: 'جلد بكامل سماكته' },
     variants: [{ name: { fr: 'Cognac cèdre', ar: 'كونياك بلون الأرز' }, hex: '#9A5A32', price: 350, image: 'images/babouche-fassi-card.jpg' }],
-  },
-];
-
-export const REVIEWS = [
-  {
-    name: { fr: 'Salma Benjelloun', ar: 'سلمى بنجلون' },
-    city: { fr: 'Casablanca', ar: 'الدار البيضاء' },
-    product: { fr: 'Djellaba femme · Bleu Majorelle', ar: 'جلابة نسائية · أزرق ماجوريل' },
-    rating: 5,
-    quote: {
-      fr: 'Reçue en 36 heures à Casablanca. La sfifa de près, c’est du travail propre.',
-      ar: 'وصلتني في 36 ساعة إلى الدار البيضاء. السفيفة عن قرب عمل نظيف.',
-    },
-  },
-  {
-    name: { fr: 'Youssef El Amrani', ar: 'يوسف العماري' },
-    city: { fr: 'Rabat', ar: 'الرباط' },
-    product: { fr: 'Djellaba homme · Bois de cèdre', ar: 'جلابة رجالية · خشب الأرز' },
-    rating: 5,
-    quote: {
-      fr: 'Laine légère, coupe droite. Commandé en XL, ma taille habituelle, elle tombe juste.',
-      ar: 'صوف خفيف، قصة مستقيمة. طلبت XL، مقاسي المعتاد، وقفت كما أريد.',
-    },
-  },
-  {
-    name: { fr: 'Imane Tazi', ar: 'إيمان تازي' },
-    city: { fr: 'Marrakech', ar: 'مراكش' },
-    product: { fr: 'Djellaba homme · Sable chaud', ar: 'جلابة رجالية · رملي دافئ' },
-    rating: 5,
-    quote: {
-      fr: 'La terre cuite est fidèle à la photo. Commande par WhatsApp, paiement à la livraison.',
-      ar: 'لون الطين مطابق للصورة. طلبت عبر واتساب ودفعت عند التوصيل.',
-    },
   },
 ];
 

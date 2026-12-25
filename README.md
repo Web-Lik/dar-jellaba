@@ -28,7 +28,7 @@ Tout se trouve dans un seul fichier commenté en français : **`src/data.js`**.
 - `INK_INTRO` : ouverture de l'atelier (sur-titre, titre, bouton « Rejouer le dessin », légende).
 - `STEPS` : 3 étapes de l'atelier (numéro, texte, photo en arche, 2 chiffres clés).
 - `TAGLINE` : phrase révélée mot par mot + 3 usages.
-- `ORDER_STEPS`, `REVIEWS` : lignes de commande et avis clients.
+- `ORDER_STEPS` : lignes de commande.
 
 Règles de copie : phrases courtes, un fait concret par ligne, pas d'exclamations, pas de tirets cadratins, pas de formules creuses.
 

@@ -29,13 +29,13 @@ import { PROOF_SVG, LANDSCAPE_SVG } from './inkArt.js';
 import { initInkPlate, initInkLandscape } from './ink.js';
 import { initLang, getLang, setLang, applyDir, t, tAlt } from './lang.js';
 import * as D from './data.js';
-const { BRAND, CATEGORIES, SIZES, MARQUEE_ITEMS, HERO_SLIDES, MATIERE, PLATE, INK_INTRO, STEPS, TAGLINE, ORDER_STEPS, PRODUCTS, REVIEWS, formatPrice, buildWhatsAppUrl, UI, SECTIONS } = D;
+const { BRAND, CATEGORIES, SIZES, MARQUEE_ITEMS, HERO_SLIDES, MATIERE, PLATE, INK_INTRO, STEPS, TAGLINE, ORDER_STEPS, PRODUCTS, formatPrice, buildWhatsAppUrl, UI, SECTIONS } = D;
 
 /* lang.js re-exports from data.js; use D for raw data */
 const {
   BRAND: B, CATEGORIES: CATS, SIZES: SZ, MARQUEE_ITEMS: MI, HERO_SLIDES: HS,
   MATIERE: M, PLATE: PL, INK_INTRO: II, STEPS: ST, TAGLINE: TG, ORDER_STEPS: OS,
-  PRODUCTS: PR, REVIEWS: RV, formatPrice: fp, buildWhatsAppUrl: bwu, UI: U, SECTIONS: SEC,
+  PRODUCTS: PR, formatPrice: fp, buildWhatsAppUrl: bwu, UI: U, SECTIONS: SEC,
 } = D;
 
 /* ----------------------------------------------------- Icônes SVG */const ICON_ATTR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -181,7 +181,6 @@ function buildApp() {
           <ul class="nav-links">
             <li><a href="#collection">${escapeHtml(t(U.navCollection))}</a></li>
             <li><a href="#atelier">${escapeHtml(t(U.navAtelier))}</a></li>
-            <li><a href="#avis">${escapeHtml(t(U.navReviews))}</a></li>
           </ul>
         </nav>
         <div class="header-actions">
@@ -199,7 +198,6 @@ function buildApp() {
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <a href="#collection" data-nav-close>${escapeHtml(t(U.navCollection))}</a>
       <a href="#atelier" data-nav-close>${escapeHtml(t(U.navAtelier))}</a>
-      <a href="#avis" data-nav-close>${escapeHtml(t(U.navReviews))}</a>
       <a href="#commander" data-nav-close>${escapeHtml(t(U.navOrder))}</a>
       <button type="button" class="mobile-menu-lang" data-lang-switch aria-label="${escapeHtml(t(U.langSwitchLabel))}">${getLang() === 'ar' ? 'Français' : 'العربية'}</button>
     </div>
@@ -428,26 +426,6 @@ function buildApp() {
         </div>
       </section>
 
-      <section class="reviews" id="avis">
-        <div class="container">
-          <div class="reviews-head">
-            <h2 class="section-heading">${t(SEC.reviews.heading)}</h2>
-          </div>
-          <div class="reviews-grid reveal-group">
-            ${RV.map((r) => `
-              <article class="review-card reveal-wipe">
-                <p class="review-quote">« ${escapeHtml(t(r.quote))} »</p>
-                <div class="review-meta">
-                  <div>
-                    <div class="review-author">${escapeHtml(t(r.name))}</div>
-                    <div class="review-city">${escapeHtml(t(r.city))}</div>
-                  </div>
-                  <span class="review-product">${escapeHtml(t(r.product))}</span>
-                </div>
-              </article>`).join('')}
-          </div>
-        </div>
-      </section>
 
       <section class="order" id="commander">
         <div class="container order-grid">
@@ -497,7 +475,7 @@ function buildApp() {
         <div class="footer-grid">
           <div class="footer-brand">
             <img src="./logo-light.svg" alt="${escapeHtml(t(B.name))}" class="footer-logo" />
-            <span class="footer-motto" lang="ar">${escapeHtml(t(B.tagline))}</span>
+            <span class="footer-motto" lang="${getLang()}">${escapeHtml(t(B.tagline))}</span>
             <p class="footer-desc">${escapeHtml(t(SEC.footer.desc))}</p>
             <div class="social-row">
               <a href="${escapeHtml(B.socials.instagram)}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">${ICONS.instagram}</a>
@@ -510,7 +488,6 @@ function buildApp() {
             <ul class="footer-list">
               <li><a href="#collection">${escapeHtml(t(U.navCollection))}</a></li>
               <li><a href="#atelier">${escapeHtml(t(U.navAtelier))}</a></li>
-              <li><a href="#avis">${escapeHtml(t(U.navReviews))}</a></li>
               <li><a href="#commander">${escapeHtml(t(U.navOrder))}</a></li>
             </ul>
           </div>
@@ -519,7 +496,7 @@ function buildApp() {
             <ul class="footer-list">
               <li>${escapeHtml(t(B.address))}</li>
               <li><a href="mailto:${escapeHtml(B.email)}">${escapeHtml(B.email)}</a></li>
-              <li><a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer">WhatsApp : ${escapeHtml(B.whatsappDisplay)}</a></li>
+              <li><a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer">${getLang() === 'ar' ? 'واتساب:' : 'WhatsApp :'} ${escapeHtml(B.whatsappDisplay)}</a></li>
               <li>${escapeHtml(t(SEC.footer.hours))}</li>
             </ul>
           </div>
