@@ -3,25 +3,20 @@
    Vite + Vanilla JS + GSAP (aucun WebGL)
    ========================================================================== */
 
-import '@fontsource/bodoni-moda/400.css';
-import '@fontsource/bodoni-moda/500.css';
-import '@fontsource/bodoni-moda/600.css';
-import '@fontsource/bodoni-moda/700.css';
-import '@fontsource/bodoni-moda/400-italic.css';
-import '@fontsource/syne/500.css';
-import '@fontsource/syne/600.css';
-import '@fontsource/syne/700.css';
-import '@fontsource/manrope/400.css';
-import '@fontsource/manrope/500.css';
-import '@fontsource/manrope/600.css';
-import '@fontsource/manrope/700.css';
-import '@fontsource/amiri/400.css';
-import '@fontsource/amiri/700.css';
-import '@fontsource/alexandria/300.css';
-import '@fontsource/alexandria/400.css';
-import '@fontsource/alexandria/500.css';
-import '@fontsource/alexandria/600.css';
-import '@fontsource/alexandria/700.css';
+import '@fontsource/amiri/arabic-400.css';
+import '@fontsource/amiri/arabic-700.css';
+import '@fontsource/alexandria/arabic-400.css';
+import '@fontsource/alexandria/arabic-500.css';
+import '@fontsource/alexandria/arabic-600.css';
+import '@fontsource/alexandria/arabic-700.css';
+import '@fontsource/bodoni-moda/latin-400.css';
+import '@fontsource/bodoni-moda/latin-500.css';
+import '@fontsource/bodoni-moda/latin-600.css';
+import '@fontsource/bodoni-moda/latin-400-italic.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/latin-700.css';
 
 import './tokens.css';
 import './style.css';
@@ -29,10 +24,9 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initHeroSlider } from './heroSlider.js';
-import { initMotion, bindTilt, revealChildren, refreshAfterFilter, destroyMotion } from './scroll.js';
+import { initMotion, revealChildren, refreshAfterFilter, destroyMotion } from './scroll.js';
 import { PROOF_SVG, LANDSCAPE_SVG } from './inkArt.js';
 import { initInkPlate, initInkLandscape } from './ink.js';
-import { flyToButton } from './fly.js';
 import { initLang, getLang, setLang, applyDir, t, tAlt } from './lang.js';
 import * as D from './data.js';
 const { BRAND, CATEGORIES, SIZES, MARQUEE_ITEMS, HERO_SLIDES, MATIERE, PLATE, INK_INTRO, STEPS, TAGLINE, ORDER_STEPS, PRODUCTS, REVIEWS, formatPrice, buildWhatsAppUrl, UI, SECTIONS } = D;
@@ -64,7 +58,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 initLang();
 applyDir();
 
-const defaultWaMsg = `Bonjour ${t(B.name)}, je veux passer une commande.`;
+const defaultWaMsg = t({ fr: `Bonjour ${t(B.name)}, je veux passer une commande.`, ar: `السلام عليكم ${t(B.name)}، أريد تقديم طلب.` });
 const state = {
   activeCategory: 'all',
   selectedVariant: Object.fromEntries(PR.map((p) => [p.id, 0])),
@@ -75,14 +69,17 @@ const state = {
 function loadCart() { try { const raw = localStorage.getItem('dar-jellaba-cart'); return raw ? JSON.parse(raw) : []; } catch { return []; } }
 function saveCart() { try { localStorage.setItem('dar-jellaba-cart', JSON.stringify(state.cart)); } catch {} }
 
-function addToCart(product, variantName, size) {
+function addToCart(product, variant, size) {
   const name = t(product.name);
+  const variantName = t(variant.name);
+  const price = variant.price ?? product.price;
+  const image = variant.image || product.image;
   const existing = state.cart.find((i) => i.id === product.id && i.variant === variantName && i.size === size);
   if (existing) existing.qty += 1;
-  else state.cart.push({ id: product.id, name, image: product.image, price: product.price, variant: variantName, size, qty: 1 });
+  else state.cart.push({ id: product.id, name, image, price, variant: variantName, size, qty: 1 });
   saveCart();
   renderCart();
-  showToast(`${name} · ${t(U.addedToast)}`);
+  showToast(`${name} · ${variantName} · ${t(U.addedToast)}`);
 }
 
 function escapeHtml(str) {
@@ -91,20 +88,17 @@ function escapeHtml(str) {
 
 const HERO_CHIPS = [
   { fr: 'Livraison partout au Maroc', ar: 'التوصيل لكل المغرب' },
-  { fr: 'Paiement à la livraison', ar: 'الخلاص منين توصلك' },
-  { fr: 'Tailles S à XL et sur-mesure', ar: 'المقاسات من S إلى XL' },
+  { fr: 'Paiement à la livraison', ar: 'الدفع عند التوصيل' },
+  { fr: 'Tailles S à XL et sur-mesure', ar: 'المقاسات من S إلى XL وعلى القياس' },
 ];
 
 /* ----------------------------------------------------- Rendu HTML global */
 function renderMarqueeGroup() {
   return MI.map((item) => {
     const primary = getLang() === 'ar' ? t(item.ar) : t(item.fr);
-    const secondary = getLang() === 'ar' ? '' : `<span class="ar" lang="ar">${t(item.ar)}</span>`;
     return `
       <span class="marquee-item">
         <span>${escapeHtml(primary)}</span>
-        ${secondary}
-        <span class="marquee-dot" aria-hidden="true"></span>
       </span>`;
   }).join('');
 }
@@ -113,23 +107,20 @@ function renderProductCard(product) {
   const vIdx = state.selectedVariant[product.id] ?? 0;
   const activeVar = product.variants[vIdx] || product.variants[0];
   const name = t(product.name);
-  const fab = t(product.fabric);
-  const desc = t(product.shortDesc);
+  const fab = t(activeVar.fabric || product.fabric);
+  const desc = t(activeVar.shortDesc || product.shortDesc);
   const good = t(product.goodFor);
-  const badge = product.badge ? t(product.badge) : null;
-  const altName = tAlt(product.name);
+  const activePrice = activeVar.price ?? product.price;
+  const cardImg = activeVar.image || activeVar.fullImage || product.image;
   return `
     <article class="product-card reveal-wipe" data-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.category)}">
-      <div class="product-media" role="button" tabindex="0" aria-label="${escapeHtml(t(U.quickView))} ${escapeHtml(name)}" data-open-modal="${escapeHtml(product.id)}" data-product="${escapeHtml(product.id)}">
-        <img src="./${escapeHtml(product.image)}" alt="${escapeHtml(name)}, ${escapeHtml(fab)}" loading="lazy" decoding="async" />
-        <span class="product-quick-overlay">${escapeHtml(t(U.quickView))}</span>
+      <div class="product-media" role="button" tabindex="0" aria-label="${escapeHtml(t(U.quickView))} ${escapeHtml(name)} · ${escapeHtml(t(activeVar.name))}" data-open-modal="${escapeHtml(product.id)}" data-product="${escapeHtml(product.id)}">
+        <img src="./${escapeHtml(cardImg)}" alt="${escapeHtml(name)}, ${escapeHtml(fab)}" loading="lazy" decoding="async" />
       </div>
       <div class="product-body">
         <div class="product-top">
           <h3 class="product-name">${escapeHtml(name)}</h3>
-          <span class="product-ar" lang="ar">${escapeHtml(altName)}</span>
         </div>
-        ${badge ? `<span class="product-flag">${escapeHtml(badge)}</span>` : ''}
         <p class="product-desc">${escapeHtml(desc)}</p>
         <p class="product-good"><span>${escapeHtml(t(U.goodFor))}</span> ${escapeHtml(good)}</p>
         <div class="product-variants" role="group" aria-label="${escapeHtml(t(U.colorsFor))} ${escapeHtml(name)}">
@@ -141,7 +132,7 @@ function renderProductCard(product) {
           <span class="variant-name">${escapeHtml(t(activeVar.name))}</span>
         </div>
         <div class="product-footer">
-          <span class="product-price"><strong>${fp(product.price)}</strong> <span>${escapeHtml(t(B.currency))}</span></span>
+          <span class="product-price"><strong>${fp(activePrice)}</strong></span>
           <div class="product-actions">
             <button type="button" class="product-add" data-add="${escapeHtml(product.id)}" aria-label="${escapeHtml(t(U.addLabel))} ${escapeHtml(name)}" title="${escapeHtml(t(U.addLabel))}">${ICONS.plus}</button>
             <button type="button" class="product-quick" data-quick-order="${escapeHtml(product.id)}" aria-label="${escapeHtml(t(U.order))} ${escapeHtml(name)} ${escapeHtml(t(U.orderAria))}">${ICONS.whatsapp}<span>${escapeHtml(t(U.order))}</span></button>
@@ -184,7 +175,7 @@ function buildApp() {
     <header class="site-header" id="siteHeader">
       <div class="nav-pill">
         <a href="#accueil" class="brand-link" aria-label="${escapeHtml(t(B.name))} · ${escapeHtml(t(U.seeCollection))}">
-          <img src="./logo-light.svg" alt="${escapeHtml(t(B.name))}" class="brand-logo" width="186" height="40" />
+          <img src="./logo.svg" alt="${escapeHtml(t(B.name))}" class="brand-logo" width="186" height="40" />
         </a>
         <nav aria-label="${escapeHtml(t(U.navCollection))}">
           <ul class="nav-links">
@@ -210,6 +201,7 @@ function buildApp() {
       <a href="#atelier" data-nav-close>${escapeHtml(t(U.navAtelier))}</a>
       <a href="#avis" data-nav-close>${escapeHtml(t(U.navReviews))}</a>
       <a href="#commander" data-nav-close>${escapeHtml(t(U.navOrder))}</a>
+      <button type="button" class="mobile-menu-lang" data-lang-switch aria-label="${escapeHtml(t(U.langSwitchLabel))}">${getLang() === 'ar' ? 'Français' : 'العربية'}</button>
     </div>
 
     <main>
@@ -222,11 +214,10 @@ function buildApp() {
           <div class="hero-copy">
             <h1 class="sr-only">${escapeHtml(t(B.name))} · ${escapeHtml(t(B.tagline))}</h1>
             <div class="hero-rotator" id="heroRotator" role="group" aria-roledescription="carrousel" aria-label="${escapeHtml(t(U.heroGroup))}">
-              <div class="hero-ghosts" id="heroGhosts" aria-hidden="true"></div>
               <div class="hero-slides" id="heroSlides">${renderHeroSlides()}</div>
             </div>
             <div class="hero-actions">
-              <a href="#collection" class="btn btn-gold btn-lg" data-magnet><span>${escapeHtml(t(U.seeCollection))}</span>${ICONS.arrow}</a>
+              <a href="#collection" class="btn btn-gold btn-lg"><span>${escapeHtml(t(U.seeCollection))}</span>${ICONS.arrow}</a>
               <a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">${ICONS.whatsapp}<span>${escapeHtml(t(U.orderWhatsApp))}</span></a>
             </div>
             <ul class="hero-chips">
@@ -246,7 +237,6 @@ function buildApp() {
               <span class="hero-count"><span id="heroIndex">01</span> / ${String(HS.length).padStart(2, '0')}</span>
             </div>
             <div class="hero-badge-wrap">
-              <div class="hero-badge-ghosts" id="heroBadgeGhosts" aria-hidden="true"></div>
               <div class="hero-stage-badge" id="heroBadge">
                 <span class="hero-badge-thumb"><img id="heroBadgeImg" src="./${escapeHtml(heroP0.image)}" alt="" width="34" height="44" /></span>
                 <span class="hero-badge-text">
@@ -258,10 +248,6 @@ function buildApp() {
             </div>
           </div>
         </div>
-        <a class="hero-scroll-cue" href="#collection" aria-label="${escapeHtml(t(U.scrollCollection))}">
-          <span>${escapeHtml(t(U.seePieces))}</span>
-          <span class="cue-line" aria-hidden="true"><span class="cue-dot"></span></span>
-        </a>
       </section>
 
       <div class="marquee" aria-label="${escapeHtml(t(U.navCollection))}">
@@ -405,7 +391,6 @@ function buildApp() {
             <div class="container step-grid">
               <div class="step-copy">
                 <span class="step-num">${escapeHtml(step.number)}</span>
-                <span class="step-ar" lang="ar">${escapeHtml(tAlt(step.title))}</span>
                 <h3 class="step-title">${escapeHtml(t(step.title))}</h3>
                 <p class="step-text">${escapeHtml(t(step.text))}</p>
                 <div class="step-facts">
@@ -451,9 +436,6 @@ function buildApp() {
           <div class="reviews-grid reveal-group">
             ${RV.map((r) => `
               <article class="review-card reveal-wipe">
-                <div class="review-stars" aria-label="${r.rating} ${escapeHtml(t(U.ratingOf))}">
-                  ${ICONS.star.repeat(r.rating)}
-                </div>
                 <p class="review-quote">« ${escapeHtml(t(r.quote))} »</p>
                 <div class="review-meta">
                   <div>
@@ -482,7 +464,7 @@ function buildApp() {
               </li>`).join('')}
           </ol>
           <div class="order-cta">
-            <a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg" data-magnet>
+            <a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
               ${ICONS.whatsapp}<span>${escapeHtml(t(U.orderWhatsApp))}</span>
             </a>
             <span class="order-phone">
@@ -501,7 +483,7 @@ function buildApp() {
           <div class="finale-copy">
             <h2 class="section-heading">${t(SEC.finale.heading)}</h2>
             <p class="finale-text">${escapeHtml(t(SEC.finale.text))}</p>
-            <a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg" data-magnet>
+            <a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
               ${ICONS.whatsapp}<span>${escapeHtml(t(U.orderWhatsApp))}</span>
             </a>
             <p class="finale-note">${escapeHtml(t(SEC.finale.note))}</p>
@@ -644,16 +626,15 @@ mobileMenu.querySelectorAll('[data-nav-close]').forEach((link) => {
 });
 
 /* ----------------------------------------------------- Lang switch */
-const langBtn = document.querySelector('[data-lang-switch]');
-if (langBtn) {
-  langBtn.addEventListener('click', () => {
+document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
+  btn.addEventListener('click', () => {
     const next = getLang() === 'ar' ? 'fr' : 'ar';
     setLang(next);
     applyDir();
     // rebuild page
     location.reload();
   });
-}
+});
 
 /* ----------------------------------------------------- Diaporama du hero */
 const heroBgs = Array.from(document.querySelectorAll('[data-hero-bg]'));
@@ -677,11 +658,31 @@ if (siteFooter && waFloat) {
   footerIO.observe(siteFooter);
 }
 
+function applyVariantToCard(card, product, index) {
+  const variant = product.variants[index];
+  if (!card || !variant) return;
+  card.querySelectorAll('.swatch').forEach((s, i) => {
+    s.classList.toggle('is-active', i === index);
+    s.setAttribute('aria-pressed', String(i === index));
+  });
+  const label = card.querySelector('.variant-name');
+  if (label) label.textContent = t(variant.name);
+  const img = card.querySelector('.product-media img');
+  if (img && variant.image) img.src = './' + variant.image;
+  const priceEl = card.querySelector('.product-price strong');
+  if (priceEl) priceEl.textContent = fp(variant.price ?? product.price);
+  const descEl = card.querySelector('.product-desc');
+  if (descEl) descEl.textContent = t(variant.shortDesc || product.shortDesc);
+  const media = card.querySelector('.product-media');
+  if (media) media.setAttribute('aria-label', `${t(U.quickView)} ${t(product.name)} · ${t(variant.name)}`);
+  const fab = t(variant.fabric || product.fabric);
+  if (img) img.alt = `${t(product.name)}, ${fab}`;
+}
+
 /* ----------------------------------------------------- Filtres & Grille produits */
 function renderFilteredProducts() {
   const list = state.activeCategory === 'all' ? PR : PR.filter((p) => p.category === state.activeCategory);
   productGrid.innerHTML = list.map(renderProductCard).join('');
-  bindTilt(productGrid);
   revealChildren(productGrid);
   refreshAfterFilter();
 }
@@ -715,16 +716,7 @@ productGrid.addEventListener('click', (e) => {
     });
     const label = card.querySelector('.variant-name');
     if (label) label.textContent = t(product.variants[index].name);
-    // Swap product photo if variant has dedicated image
-    const variant = product.variants[index];
-    if (variant.variantImage) {
-      const img = card.querySelector('.product-media img');
-      if (img) {
-        img.src = './' + variant.variantImage;
-        img.loading = 'lazy';
-        img.decoding = 'async';
-      }
-    }
+    applyVariantToCard(card, product, index);
     return;
   }
   const quickBtn = e.target.closest('[data-quick-order]');
@@ -732,20 +724,16 @@ productGrid.addEventListener('click', (e) => {
     const productId = quickBtn.dataset.quickOrder;
     const product = PR.find((p) => p.id === productId);
     if (!product) return;
-    const variant = product.variants[state.selectedVariant[productId] ?? 0];
-    addToCart(product, t(variant.name), 'M');
-    const card = quickBtn.closest('.product-card');
-    const img = card ? card.querySelector('.product-media img') : null;
-    if (img) flyToButton({ image: product.image, fromRect: img.getBoundingClientRect(), target: waFloat, reduced: reduceMotion });
-    return;
+    const variant = product.variants[state.selectedVariant[productId] ?? 0] || product.variants[0];
+    addToCart(product, variant, 'M');
   }
   const addBtn = e.target.closest('[data-add]');
   if (addBtn) {
     const productId = addBtn.dataset.add;
     const product = PR.find((p) => p.id === productId);
     if (!product) return;
-    const variant = product.variants[state.selectedVariant[productId] ?? 0];
-    addToCart(product, t(variant.name), 'M');
+    const variant = product.variants[state.selectedVariant[productId] ?? 0] || product.variants[0];
+    addToCart(product, variant, 'M');
     return;
   }
   const modalTrigger = e.target.closest('[data-open-modal]');
@@ -760,16 +748,18 @@ productGrid.addEventListener('keydown', (e) => {
 
 function buildSelectionMessage(clientName = '', clientCity = '') {
   const total = state.cart.reduce((sum, i) => sum + i.qty * i.price, 0);
+  const comma = getLang() === 'ar' ? '، ' : ', ';
+  const colon = getLang() === 'ar' ? ': ' : ' : ';
   const lines = [
-    `${t({ fr: 'Bonjour', ar: 'السلام عليكم' })} ${t(B.name)}, ${t({ fr: 'je veux passer cette commande :', ar: 'أريد تمرير هذا الطلب:' })}`,
+    `${t({ fr: 'Bonjour', ar: 'السلام عليكم' })} ${t(B.name)}${comma}${t({ fr: 'je veux passer cette commande :', ar: 'أريد تقديم هذا الطلب:' })}`,
     '',
-    ...state.cart.map((i) => `• ${i.qty}× ${i.name} : ${i.variant} (${t(U.sizeLabel)} ${i.size}), ${fp(i.price * i.qty)}`),
+    ...state.cart.map((i) => `• ${i.qty}× ${i.name}${colon}${i.variant} (${t(U.sizeLabel)} ${i.size})${comma}${fp(i.price * i.qty)}`),
     '',
-    `${t({ fr: 'Total estimé', ar: 'المجموع التقريبي' })} : ${fp(total)}`,
+    `${t({ fr: 'Total estimé', ar: 'المجموع التقريبي' })}${colon}${fp(total)}`,
   ];
-  if (clientName) lines.push(`${t({ fr: 'Nom', ar: 'السمية' })} : ${clientName}`);
-  if (clientCity) lines.push(`${t({ fr: 'Ville', ar: 'المدينة' })} : ${clientCity}`);
-  lines.push(t({ fr: 'Paiement à la livraison.', ar: 'الخلاص منين توصلك.' }));
+  if (clientName) lines.push(`${t({ fr: 'Nom', ar: 'الاسم' })}${colon}${clientName}`);
+  if (clientCity) lines.push(`${t({ fr: 'Ville', ar: 'المدينة' })}${colon}${clientCity}`);
+  lines.push(t({ fr: 'Paiement à la livraison.', ar: 'الدفع عند التوصيل.' }));
   return lines.join('\n');
 }
 
@@ -855,8 +845,7 @@ function playHeroIntro() {
     .from('.hero-desc', { opacity: 0, y: 16, duration: 0.8 }, 0.46)
     .from('.hero-actions', { opacity: 0, y: 16, duration: 0.8 }, 0.56)
     .from('.hero-chips', { opacity: 0, y: 12, duration: 0.7 }, 0.68)
-    .from('.hero-foot', { opacity: 0, y: 14, duration: 0.8 }, 0.74)
-    .from('.hero-scroll-cue', { opacity: 0, y: 10, duration: 0.6 }, 0.95);
+    .from('.hero-foot', { opacity: 0, y: 14, duration: 0.8 }, 0.74);
 }
 
 playHeroIntro();
@@ -871,17 +860,19 @@ const SIZES_FR = ['S', 'M', 'L', 'XL'];
 function productModalHTML(product) {
   const vIdx = state.selectedVariant[product.id] ?? 0;
   const activeVar = product.variants[vIdx] || product.variants[0];
-  const img = product.fullImage || product.image;
+  const img = product.fullImage || activeVar.image || product.image;
+  const price = activeVar.price ?? product.price;
+  const desc = activeVar.shortDesc || product.shortDesc;
   const size = state.modalSize || 'M';
   const sizes = (product.sizes && product.sizes.fr) || SIZES_FR;
   return `
     <div class="modal-media">
-      <img src="./${escapeHtml(img)}" alt="${escapeHtml(t(product.name))}" />
+      <img src="./${escapeHtml(img)}" alt="${escapeHtml(t(product.name))} · ${escapeHtml(t(activeVar.name))}" />
     </div>
     <div class="modal-body">
       <h2 class="modal-title" id="modalTitle">${escapeHtml(t(product.name))}</h2>
-      <p class="modal-price"><strong>${fp(product.price)}</strong> <span>${escapeHtml(t(B.currency))}</span></p>
-      <p class="modal-desc">${escapeHtml(t(product.shortDesc))}</p>
+      <p class="modal-price"><strong>${fp(price)}</strong></p>
+      <p class="modal-desc">${escapeHtml(t(desc))}</p>
       <div>
         <div class="option-label">${escapeHtml(t(U.colorLabel))} : ${escapeHtml(t(activeVar.name))}</div>
         <div class="product-variants">
@@ -944,7 +935,11 @@ document.addEventListener('click', (e) => {
   }
   const swatch = e.target.closest('[data-modal-swatch]');
   if (swatch && state.modalProductId) {
-    state.selectedVariant[state.modalProductId] = Number(swatch.dataset.modalSwatch);
+    const vi = Number(swatch.dataset.modalSwatch);
+    state.selectedVariant[state.modalProductId] = vi;
+    const card = productGrid.querySelector(`.product-card[data-id="${state.modalProductId}"]`);
+    const prod = PR.find((p) => p.id === state.modalProductId);
+    if (card && prod) applyVariantToCard(card, prod, vi);
     openProductModal(state.modalProductId);
     return;
   }
@@ -960,12 +955,19 @@ document.addEventListener('click', (e) => {
     if (product) {
       const vi = state.selectedVariant[product.id] ?? 0;
       const variant = product.variants[vi] || product.variants[0];
-      addToCart(product, t(variant.name), state.modalSize || 'M');
+      addToCart(product, variant, state.modalSize || 'M');
       closeProductModal();
     }
   }
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeProductModal();
+  if (e.key === 'Escape') {
+    closeProductModal();
+    if (mobileMenu.classList.contains('is-open')) {
+      mobileMenu.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+    }
+  }
 });

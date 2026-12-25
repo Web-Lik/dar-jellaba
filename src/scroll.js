@@ -435,9 +435,7 @@ export function initMotion() {
 
   document.documentElement.classList.add('has-motion');
   setupReveals();
-  setupParallax();
   setupCounters();
-  setupMagnet();
 
   const mm = gsap.matchMedia();
   mm.add('(min-width: 768px)', () => {

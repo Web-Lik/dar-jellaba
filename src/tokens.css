@@ -1,76 +1,91 @@
 /* ============================================================================
    DAR JELLABA (دار الجلابة) — TOKENS
-   Palette crème / encre / terre cuite dorée · Bodoni Moda · Syne · Manrope
+   Papier chaud · encre · laiton discret
+   AR : Amiri (titres) + Alexandria (texte) — FR : Bodoni Moda + Manrope
    ========================================================================== */
 
 :root {
-  /* Scènes claires */
-  --bg-canvas: #f2ece3;
-  --bg-surface: #e9e1d3;
-  --bg-elevated: #f8f4ed;
-  --bg-ink: #121110;
-  --bg-ink-soft: #1c1a18;
+  /* Papier */
+  --bg-canvas: #f4efe6;
+  --bg-surface: #ebe4d7;
+  --bg-elevated: #faf7f1;
 
-  --ink-primary: #1b1814;
-  --ink-secondary: #4c443a;
-  --ink-soft: #685f54;
-  --ink-muted: #736858;
+  /* Encre */
+  --ink-primary: #1f1b16;
+  --ink-secondary: #3a342c;
+  --ink-soft: #5c5448;
+  --ink-muted: #675e50;
 
-  /* Accent terre cuite dorée */
-  --accent: #a47c3c;
-  --accent-deep: #7d5a25;
-  --accent-soft: #c9a568;
+  /* Laiton discret (accent unique) */
+  --accent: #866539;
+  --accent-deep: #6a4f27;
+  --accent-soft: #b49a6d;
 
   /* Scènes sombres */
-  --night: #121110;
-  --night-soft: #1c1a18;
-  --on-dark: #f3eee6;
-  --on-dark-soft: #bdb2a2;
-  --on-dark-muted: #8d8375;
-  --accent-dark: #d6b47c;
+  --bg-ink: #1c1814;
+  --bg-ink-soft: #231f1a;
+  --night: #1c1814;
+  --night-soft: #231f1a;
+  --on-dark: #f2ecdf;
+  --on-dark-soft: #c8bca8;
+  --on-dark-muted: #a39784;
+  --accent-dark: #c2a06a;
 
-  /* Hairlines */
-  --line: rgba(27, 24, 20, 0.12);
-  --line-strong: rgba(27, 24, 20, 0.26);
-  --line-gold: rgba(164, 124, 60, 0.5);
-  --line-dark: rgba(243, 238, 230, 0.14);
-  --line-gold-dark: rgba(214, 180, 124, 0.42);
+  /* Filets */
+  --line: rgba(31, 27, 22, 0.14);
+  --line-strong: rgba(31, 27, 22, 0.3);
+  --line-dark: rgba(242, 236, 223, 0.16);
 
   /* Typographie */
-  --font-display: 'Bodoni Moda', 'Times New Roman', serif;
-  --font-grotesk: 'Syne', 'Manrope', sans-serif;
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-ar: 'Amiri', 'Traditional Arabic', serif;
+  --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-grotesk: var(--font-sans);
+  --font-ar: 'Alexandria', 'Segoe UI', sans-serif;
 
-  --text-hero: clamp(3rem, 7.6vw, 7.4rem);
-  --text-h2: clamp(2.3rem, 5vw, 4.9rem);
-  --text-h3: clamp(1.6rem, 2.6vw, 2.35rem);
+  /* Échelle : 1 hero, 2 tailles de titre, 1 texte, 1 petit */
+  --text-hero: clamp(2.5rem, 5.4vw, 4.8rem);
+  --text-h2: clamp(2rem, 3.8vw, 3.4rem);
+  --text-h3: clamp(1.35rem, 1.8vw, 1.75rem);
   --text-body: 1rem;
   --text-small: 0.875rem;
-  --text-xs: 0.78rem;
-  --text-label: 0.72rem;
+  --text-label: 0.8125rem;
 
-  /* Espacement & grille */
-  --container-max: 1320px;
-  --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --section-pad: clamp(4.5rem, 9vw, 9rem);
+  /* Espacement (grille de 8 px) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --container-max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-pad: clamp(64px, 8vw, 112px);
   --header-h: 72px;
 
-  /* Rayons */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-arch: 999px 999px 16px 16px;
-  --radius-pill: 999px;
+  /* Rayons (arches uniquement pour les photos) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-arch: 999px 999px 8px 8px;
+  --radius-pill: 2px;
 
   /* Mouvement */
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-crisp: cubic-bezier(0.32, 0.72, 0, 1);
   --dur-fast: 180ms;
-  --dur-med: 420ms;
-  --dur-slow: 750ms;
+  --dur-med: 360ms;
+  --dur-slow: 650ms;
 
   /* Couches */
   --z-header: 40;
   --z-drawer: 80;
   --z-modal: 100;
+}
+
+html[lang='ar'] {
+  --font-display: 'Amiri', 'Traditional Arabic', serif;
+  --font-sans: 'Alexandria', 'Segoe UI', sans-serif;
+  --font-grotesk: 'Alexandria', 'Segoe UI', sans-serif;
+  --text-hero: clamp(2.4rem, 5vw, 4.4rem);
+  --text-h2: clamp(1.9rem, 3.6vw, 3.1rem);
+  --text-h3: clamp(1.3rem, 1.8vw, 1.65rem);
 }
