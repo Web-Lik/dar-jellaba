@@ -2823,7 +2823,9 @@ h1, h2, h3, h4 {
 /* ============================================================================
    MOUVEMENT AU SCROLL — états initiaux (animés par GSAP)
    ========================================================================== */
-.has-motion .reveal-wipe,
+/* Les cartes produits restent visibles par défaut : seul le voile de
+   révélation les masque, et seulement pendant l'animation. */
+.has-motion .reveal-wipe:not(.product-card),
 .has-motion .reveal-up {
   opacity: 0;
   transform: translateY(20px);

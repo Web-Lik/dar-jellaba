@@ -162,6 +162,7 @@ export function revealChildren(group, delay = 0) {
   if (reduceMotion || !group) return;
   const kids = group.querySelectorAll('.reveal-wipe');
   if (!kids.length) return;
+  const settle = () => gsap.set(kids, { clearProps: 'clipPath,opacity,transform' });
   gsap.fromTo(
     kids,
     { opacity: 0, y: 26, clipPath: 'inset(0% 0% 100% 0%)' },
@@ -173,7 +174,8 @@ export function revealChildren(group, delay = 0) {
       delay,
       stagger: 0.07,
       ease: 'power3.out',
-      onComplete: () => gsap.set(kids, { clearProps: 'clipPath,opacity,transform' }),
+      onComplete: settle,
+      onInterrupt: settle,
     }
   );
 }
