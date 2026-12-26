@@ -22,7 +22,7 @@ export const BRAND = {
   email: 'bonjour@darjellaba.ma',
   // Numéro de démonstration (à remplacer par le vrai numéro client)
   whatsappRaw: '212600000000',
-  whatsappDisplay: '+212 6XX XXXXXX',
+  whatsappDisplay: '+212 600 000 000',
   isDemoNumber: true,
   // Numéro WhatsApp de Web Lik (bouton agence)
   agencyWhatsappRaw: '212619529213',
@@ -79,7 +79,14 @@ export const UI = {
   remove: { fr: 'Retirer', ar: 'إزالة' },
   decrease: { fr: 'Diminuer', ar: 'إنقاص' },
   increase: { fr: 'Augmenter', ar: 'زيادة' },
-  demoPill: { fr: 'Numéro démo', ar: 'رقم تجريبي' },
+  demoPill: { fr: 'Numéro de démonstration', ar: 'رقم تجريبي' },
+  demoPillNote: { fr: 'Numéro de démonstration, pas une vraie ligne', ar: 'رقم تجريبي، ليس خطاً حقيقياً' },
+  demoTop: { fr: 'Site de démonstration · prix et numéro fictifs', ar: 'موقع تجريبي · الأسعار والرقم غير حقيقية' },
+  sizeGuide: { fr: 'Guide des tailles (cm)', ar: 'دليل المقاسات (سم)' },
+  sizeGuideNote: { fr: 'Mesures indicatives, en centimètres.', ar: 'قياسات إرشادية، بالسنتيمتر.' },
+  qtyLabel: { fr: 'Quantité', ar: 'الكمية' },
+  policyDelivery: { fr: 'Livraison', ar: 'التوصيل' },
+  policyExchange: { fr: 'Échange', ar: 'التبديل' },
   addedToast: { fr: 'ajoutée à la sélection', ar: 'أُضيفت إلى السلّة' },
   emptyToast: { fr: 'Ajoutez d’abord une pièce à votre sélection', ar: 'أضف قطعة إلى السلّة أولاً' },
   langSwitchLabel: { fr: 'Basculer en arabe', ar: 'التبديل إلى الفرنسية' },
@@ -104,7 +111,7 @@ export const MARQUEE_ITEMS = [
   { fr: 'Sfifa et aakad à la main', ar: 'سفيفة وعقاد باليد' },
   { fr: 'Crêpe de soie, lin lavé, laine marocaine', ar: 'حرير وكتان وصوف مغربي' },
   { fr: 'Atelier dans la médina de Fès', ar: 'الورشة في مدينة فاس' },
-  { fr: 'Livraison 48 h partout au Maroc', ar: 'التوصيل في 48 ساعة لكل المغرب' },
+  { fr: 'Livraison 48 h pour les tailles prêtes', ar: 'التوصيل في 48 ساعة للمقاسات الجاهزة' },
   { fr: 'Paiement à la livraison', ar: 'الدفع عند التوصيل' },
   { fr: 'Tailles S à XL et sur-mesure', ar: 'المقاسات من S إلى XL' },
 ];
@@ -296,8 +303,8 @@ export const STEPS = [
     number: '03',
     title: { fr: 'La coupe', ar: 'القصّة' },
     text: {
-      fr: 'Coupes droites, manches longues, tombé net. Chaque pièce est contrôlée avant l’envoi et livrée en 48 h partout au Maroc.',
-      ar: 'قصّات مستقيمة، وأكمام طويلة، وانسدال أنيق. تُفحَص كل قطعة قبل الإرسال، وتصل في 48 ساعة إلى كل المغرب.',
+      fr: 'Coupes droites, manches longues, tombé net. Chaque pièce est contrôlée avant l’envoi et livrée en 48 h pour les tailles prêtes, partout au Maroc.',
+      ar: 'قصّات مستقيمة، وأكمام طويلة، وانسدال أنيق. تُفحَص كل قطعة قبل الإرسال، وتصل في 48 ساعة للمقاسات الجاهزة إلى كل المغرب.',
     },
     image: 'images/djellaba-sable.jpg',
     alt: {
@@ -305,7 +312,7 @@ export const STEPS = [
       ar: 'رجل يرتدي جلابة رملية من الكتان الصافي أمام باب خشبي',
     },
     facts: [
-      { value: '48', numeric: 48, suffix: { fr: ' h', ar: ' ساعة' }, label: { fr: 'de livraison partout au Maroc', ar: 'التوصيل لكل المغرب' } },
+      { value: '48', numeric: 48, suffix: { fr: ' h', ar: ' ساعة' }, label: { fr: 'de livraison pour les tailles prêtes', ar: 'التوصيل للمقاسات الجاهزة' } },
       { value: '4', numeric: 4, suffix: '', label: { fr: 'pièces au catalogue, tailles S à XL', ar: 'قطع في الكتالوج، المقاسات من S إلى XL' } },
     ],
   },
@@ -317,7 +324,7 @@ export const STEPS = [
 export const SECTIONS = {
   collection: {
     eyebrow: { fr: 'La collection', ar: 'المجموعة' },
-    heading: { fr: 'Quatre pièces,<br /><em>trois matières</em>', ar: 'أربع قطع،<br /><em>ثلاث مواد</em>' },
+    heading: { fr: 'Quatre pièces,<br /><em>matières nobles</em>', ar: 'أربع قطع،<br /><em>مواد نبيلة</em>' },
     lead: {
       fr: 'Prix en dirhams. Tailles S à XL, sur-mesure sur demande. Chaque pièce est contrôlée avant l’envoi.',
       ar: 'الأسعار بالدرهم. المقاسات من S إلى XL، وعلى القياس عند الطلب. تُفحَص كل قطعة قبل الإرسال.',
@@ -337,8 +344,8 @@ export const SECTIONS = {
   finale: {
     heading: { fr: 'Votre pièce<br /><em>vous attend</em>', ar: 'قطعتك<br /><em>بانتظارك</em>' },
     text: {
-      fr: 'Fès, Maroc. Livraison en 48 h partout au Maroc, paiement à la livraison.',
-      ar: 'فاس، المغرب. التوصيل في 48 ساعة إلى كل المغرب، والدفع عند التوصيل.',
+      fr: 'Fès, Maroc. Livraison en 48 h pour les tailles prêtes partout au Maroc, paiement à la livraison.',
+      ar: 'فاس، المغرب. التوصيل في 48 ساعة للمقاسات الجاهزة إلى كل المغرب، والدفع عند التوصيل.',
     },
     note: {
       fr: 'Site de démonstration. Prix, photos et numéro WhatsApp fictifs.',
@@ -399,17 +406,17 @@ export const TAGLINE = {
   },
   uses: [
     {
+      title: { fr: 'La soie', ar: 'الحرير' },
+      text: {
+        fr: 'Crêpe de soie ou velours de soie : un tombé souple, pour les caftans et les djellabas de fête.',
+        ar: 'كريب الحرير أو مخمل الحرير: انسدال ناعم، للقفاطين وجلابات المناسبات.',
+      },
+    },
+    {
       title: { fr: 'Le lin', ar: 'الكتان' },
       text: {
         fr: 'Lin lavé ou lin pur : une fibre légère et respirante, utilisée pour les pièces d’été.',
         ar: 'الكتان المغسول أو الصافي: ليف خفيف يسمح بمرور الهواء، ويُستعمل في قطع الصيف.',
-      },
-    },
-    {
-      title: { fr: 'Le coton', ar: 'القطن' },
-      text: {
-        fr: 'Coton peigné ou mélangé au lin : doux et solide, pour les djellabas de tous les jours.',
-        ar: 'القطن الممشط أو الممزوج بالكتان: ناعم ومتين، ويُستعمل في جلابات كل يوم.',
       },
     },
     {
@@ -435,8 +442,8 @@ export const PRODUCTS = [
     shortDesc: { fr: 'Crêpe de soie, sfifa dorée, aakad noués un par un.', ar: 'كريب حرير، سفيفة ذهبية، وعقاد مربوطة واحداً واحداً.' },
     goodFor: { fr: 'mariages, fêtes de famille, bureau, journées chaudes', ar: 'الأعراس، أعياد العائلة، العمل، والأيام الحارّة' },
     longDesc: {
-      fr: 'Djellabas femme en crêpe de soie, lin lavé, crêpe double face ou mousseline doublée. Sfifa et broderie cousues main à Fès. Coupe droite, manches longues. Tailles S à XL, sur-mesure sur demande.',
-      ar: 'جلابات نسائية من كريب الحرير، الكتان المغسول، الكريب المزدوج أو الموسلين المبطّن. السفيفة والتطريز مخيطان باليد في فاس. قصة مستقيمة وأكمام طويلة. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
+      fr: 'Djellabas femme en crêpe de soie, lin lavé, crêpe de soie double face ou mousseline de soie doublée. Sfifa et broderie cousues main à Fès. Coupe droite, manches longues. Tailles S à XL, sur-mesure sur demande.',
+      ar: 'جلابات نسائية من كريب الحرير، الكتان المغسول، كريب الحرير المزدوج أو موسلين الحرير المبطّن. السفيفة والتطريز مخيطان باليد في فاس. قصة مستقيمة وأكمام طويلة. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
     },
     price: 690,
     image: 'images/djellaba-majorelle.jpg',
@@ -463,16 +470,16 @@ export const PRODUCTS = [
         hex: '#EFE7DA',
         image: 'images/djellaba-nacre.jpg',
         price: 790,
-        fabric: { fr: 'Crêpe double face', ar: 'كريب مزدوج الوجه' },
-        shortDesc: { fr: 'Crêpe double face ivoire, galon champagne cousu main.', ar: 'كريب مزدوج الوجه عاجي، وشريط شامبانيا مخيط باليد.' },
+        fabric: { fr: 'Crêpe de soie double face', ar: 'كريب حرير مزدوج الوجه' },
+        shortDesc: { fr: 'Crêpe de soie double face ivoire, galon champagne cousu main.', ar: 'كريب حرير مزدوج الوجه عاجي، وشريط شامبانيا مخيط باليد.' },
       },
       {
         name: { fr: 'Vert olive', ar: 'أخضر زيتوني' },
         hex: '#6F7A5B',
         image: 'images/djellaba-olive.jpg',
         price: 620,
-        fabric: { fr: 'Mousseline doublée', ar: 'موسلين مبطّن' },
-        shortDesc: { fr: 'Mousseline doublée sauge, passementerie argent et or pâle.', ar: 'موسلين مبطّن أخضر ساج، وضفيرة فضة وذهب فاتح.' },
+        fabric: { fr: 'Mousseline de soie doublée', ar: 'موسلين حرير مبطّن' },
+        shortDesc: { fr: 'Mousseline de soie doublée sauge, passementerie argent et or pâle.', ar: 'موسلين حرير مبطّن أخضر ساج، وضفيرة فضة وذهب فاتح.' },
       },
     ],
   },
@@ -483,8 +490,8 @@ export const PRODUCTS = [
     shortDesc: { fr: 'Laine marocaine peignée, coupe droite, couture main.', ar: 'صوف مغربي ممشط، قصة مستقيمة، وخياطة يد.' },
     goodFor: { fr: 'quotidien, prière, hiver, grandes occasions', ar: 'كل يوم، الصلاة، الشتاء، والمناسبات الكبيرة' },
     longDesc: {
-      fr: 'Djellabas homme en laine marocaine peignée, coton-lin indigo ou lin pur. Coupe droite, capuche, couture main discrète. Tailles S à XL, sur-mesure sur demande.',
-      ar: 'جلابات رجالية من الصوف المغربي الممشط، أو القطن والكتان النيلي، أو الكتان الصافي. قصة مستقيمة، وقلنسوة، وخياطة يد مخفية. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
+      fr: 'Djellabas homme en laine marocaine peignée, lin peigné indigo ou lin pur. Coupe droite, capuche, couture main discrète. Tailles S à XL, sur-mesure sur demande.',
+      ar: 'جلابات رجالية من الصوف المغربي الممشط، أو الكتان الممشط النيلي، أو الكتان الصافي. قصة مستقيمة، وقلنسوة، وخياطة يد مخفية. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
     },
     price: 850,
     image: 'images/djellaba-cedre.jpg',
@@ -503,8 +510,8 @@ export const PRODUCTS = [
         hex: '#1B355B',
         image: 'images/djellaba-tanger.jpg',
         price: 490,
-        fabric: { fr: 'Coton-lin peigné', ar: 'قطن وكتان ممشط' },
-        shortDesc: { fr: 'Coton-lin indigo, sfifa ton sur ton.', ar: 'قطن وكتان نيلي، وسفيفة من نفس اللون.' },
+        fabric: { fr: 'Lin peigné', ar: 'كتان ممشط' },
+        shortDesc: { fr: 'Lin peigné indigo, sfifa ton sur ton.', ar: 'كتان ممشط نيلي، وسفيفة من نفس اللون.' },
       },
       {
         name: { fr: 'Sable chaud', ar: 'رملي دافئ' },
@@ -543,6 +550,56 @@ export const PRODUCTS = [
   },
 ];
 
+/* ============================================================================
+   INFORMATIONS DE COMMANDE — frais, échange, délai
+   ========================================================================== */
+export const POLICY = {
+  deliveryFee: {
+    fr: 'Frais de livraison : 40 DH partout au Maroc.',
+    ar: 'مصاريف التوصيل: 40 درهماً في كل المغرب.',
+  },
+  exchange: {
+    fr: 'Échange sous 7 jours après la livraison, si la pièce n’a pas été portée et garde son emballage.',
+    ar: 'التبديل خلال 7 أيام بعد التوصيل، إذا لم تُلبس القطعة وبقيت في تغليفها.',
+  },
+  readySizes: {
+    fr: 'Livraison en 48 h pour les tailles prêtes uniquement.',
+    ar: 'التوصيل في 48 ساعة للمقاسات الجاهزة فقط.',
+  },
+};
+
+/* ============================================================================
+   GUIDE DES TAILLES — mesures en centimètres
+   ========================================================================== */
+export const SIZE_CHART = {
+  garment: {
+    head: [
+      { fr: 'Taille', ar: 'المقاس' },
+      { fr: 'Poitrine', ar: 'الصدر' },
+      { fr: 'Longueur', ar: 'الطول' },
+    ],
+    rows: [
+      ['S', '88–92', '132'],
+      ['M', '96–100', '136'],
+      ['L', '104–108', '140'],
+      ['XL', '112–118', '146'],
+    ],
+  },
+  shoe: {
+    head: [
+      { fr: 'Taille', ar: 'المقاس' },
+      { fr: 'Pointure', ar: 'النمرة' },
+      { fr: 'Pied', ar: 'القدم' },
+    ],
+    rows: [
+      ['S', '37–38', '24'],
+      ['M', '39–40', '25.5'],
+      ['L', '41–42', '27'],
+      ['XL', '43–44', '28.5'],
+    ],
+  },
+};
+
 export function formatPrice(amount) {
   const n = Number(amount).toLocaleString('fr-FR');
   return (getLang() === 'ar' ? `${n} د.م.` : `${n} DH`);
@@ -550,5 +607,25 @@ export function formatPrice(amount) {
 
 export function buildWhatsAppUrl(message) {
   return `https://wa.me/${BRAND.whatsappRaw}?text=${encodeURIComponent(message)}`;
+}
+
+/* Message WhatsApp pour une pièce (carte ou fiche produit). */
+export function productOrderMessage(product, variant, { size, qty } = {}) {
+  const lang = getLang();
+  const name = product.name[lang] ?? product.name.fr;
+  const vname = variant.name[lang] ?? variant.name.fr;
+  const price = formatPrice(variant.price ?? product.price);
+  if (lang === 'ar') {
+    const lines = [`السلام عليكم ${BRAND.name.ar}، أريد طلب: ${name} — ${vname} (${price})`];
+    if (size) lines.push(`المقاس: ${size}`);
+    if (qty && qty > 1) lines.push(`الكمية: ${qty}`);
+    lines.push('الدفع عند التوصيل.');
+    return lines.join('\n');
+  }
+  const lines = [`Bonjour ${BRAND.name.fr}, je veux commander : ${name} — ${vname} (${price})`];
+  if (size) lines.push(`Taille : ${size}`);
+  if (qty && qty > 1) lines.push(`Quantité : ${qty}`);
+  lines.push('Paiement à la livraison.');
+  return lines.join('\n');
 }
 

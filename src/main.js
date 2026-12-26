@@ -22,68 +22,51 @@ import './tokens.css';
 import './style.css';
 
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initHeroSlider } from './heroSlider.js';
-import { initMotion, revealChildren, refreshAfterFilter, destroyMotion } from './scroll.js';
+import { initMotion, revealChildren, refreshAfterFilter } from './scroll.js';
 import { PROOF_SVG, LANDSCAPE_SVG } from './inkArt.js';
-import { initInkPlate, initInkLandscape } from './ink.js';
-import { initLang, getLang, setLang, applyDir, t, tAlt } from './lang.js';
+import { initLang, getLang, setLang, applyDir, t } from './lang.js';
 import * as D from './data.js';
-const { BRAND, CATEGORIES, SIZES, MARQUEE_ITEMS, HERO_SLIDES, MATIERE, PLATE, INK_INTRO, STEPS, TAGLINE, ORDER_STEPS, PRODUCTS, formatPrice, buildWhatsAppUrl, UI, SECTIONS } = D;
 
-/* lang.js re-exports from data.js; use D for raw data */
+/* Re-exports locaux */
 const {
   BRAND: B, CATEGORIES: CATS, SIZES: SZ, MARQUEE_ITEMS: MI, HERO_SLIDES: HS,
-  MATIERE: M, PLATE: PL, INK_INTRO: II, STEPS: ST, TAGLINE: TG, ORDER_STEPS: OS,
-  PRODUCTS: PR, formatPrice: fp, buildWhatsAppUrl: bwu, UI: U, SECTIONS: SEC,
+  PLATE: PL, INK_INTRO: II, STEPS: ST, PRODUCTS: PR, formatPrice: fp,
+  buildWhatsAppUrl: bwu, UI: U, SECTIONS: SEC, POLICY, SIZE_CHART,
+  productOrderMessage,
 } = D;
 
-/* ----------------------------------------------------- Icônes SVG */const ICON_ATTR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+/* ----------------------------------------------------- Icônes SVG */
+const ICON_ATTR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {
-  bag: `<svg width="17" height="17" ${ICON_ATTR}><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>`,
   whatsapp: `<svg width="17" height="17" ${ICON_ATTR}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
   arrow: `<svg width="16" height="16" ${ICON_ATTR}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
   prev: `<svg width="16" height="16" ${ICON_ATTR}><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>`,
   menu: `<svg width="20" height="20" ${ICON_ATTR}><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>`,
   close: `<svg width="18" height="18" ${ICON_ATTR}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
-  star: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.6 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>`,
-  plus: `<svg width="14" height="14" ${ICON_ATTR}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
   instagram: `<svg width="17" height="17" ${ICON_ATTR}><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
   tiktok: `<svg width="16" height="16" ${ICON_ATTR}><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`,
   facebook: `<svg width="17" height="17" ${ICON_ATTR}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
 };
 
 /* ----------------------------------------------------- État applicatif */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 initLang();
 applyDir();
 
-const defaultWaMsg = t({ fr: `Bonjour ${t(B.name)}, je veux passer une commande.`, ar: `السلام عليكم ${t(B.name)}، أريد تقديم طلب.` });
+const defaultWaMsg = t({
+  fr: `Bonjour ${t(B.name)}, je veux passer une commande.`,
+  ar: `السلام عليكم ${t(B.name)}، أريد تقديم طلب.`,
+});
 const state = {
   activeCategory: 'all',
   selectedVariant: Object.fromEntries(PR.map((p) => [p.id, 0])),
-  cart: loadCart(),
   modalProductId: null,
   modalSize: 'M',
+  modalQty: 1,
 };
-function loadCart() { try { const raw = localStorage.getItem('dar-jellaba-cart'); return raw ? JSON.parse(raw) : []; } catch { return []; } }
-function saveCart() { try { localStorage.setItem('dar-jellaba-cart', JSON.stringify(state.cart)); } catch {} }
-
-function addToCart(product, variant, size) {
-  const name = t(product.name);
-  const variantName = t(variant.name);
-  const price = variant.price ?? product.price;
-  const image = variant.image || product.image;
-  const existing = state.cart.find((i) => i.id === product.id && i.variant === variantName && i.size === size);
-  if (existing) existing.qty += 1;
-  else state.cart.push({ id: product.id, name, image, price, variant: variantName, size, qty: 1 });
-  saveCart();
-  renderCart();
-  showToast(`${name} · ${variantName} · ${t(U.addedToast)}`);
-}
 
 function escapeHtml(str) {
-  return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  return String(str).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
 
 const HERO_CHIPS = [
@@ -94,13 +77,10 @@ const HERO_CHIPS = [
 
 /* ----------------------------------------------------- Rendu HTML global */
 function renderMarqueeGroup() {
-  return MI.map((item) => {
-    const primary = getLang() === 'ar' ? t(item.ar) : t(item.fr);
-    return `
+  return MI.map((item) => `
       <span class="marquee-item">
-        <span>${escapeHtml(primary)}</span>
-      </span>`;
-  }).join('');
+        <span>${escapeHtml(t(item))}</span>
+      </span>`).join('');
 }
 
 function renderProductCard(product) {
@@ -111,16 +91,15 @@ function renderProductCard(product) {
   const desc = t(activeVar.shortDesc || product.shortDesc);
   const good = t(product.goodFor);
   const activePrice = activeVar.price ?? product.price;
-  const cardImg = activeVar.image || activeVar.fullImage || product.image;
+  const cardImg = activeVar.image || product.image;
+  const orderHref = bwu(productOrderMessage(product, activeVar));
   return `
     <article class="product-card reveal-wipe" data-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.category)}">
       <div class="product-media" role="button" tabindex="0" aria-label="${escapeHtml(t(U.quickView))} ${escapeHtml(name)} · ${escapeHtml(t(activeVar.name))}" data-open-modal="${escapeHtml(product.id)}" data-product="${escapeHtml(product.id)}">
         <img src="./${escapeHtml(cardImg)}" alt="${escapeHtml(name)}, ${escapeHtml(fab)}" loading="lazy" decoding="async" />
       </div>
       <div class="product-body">
-        <div class="product-top">
-          <h3 class="product-name">${escapeHtml(name)}</h3>
-        </div>
+        <h3 class="product-name">${escapeHtml(name)}</h3>
         <p class="product-desc">${escapeHtml(desc)}</p>
         <p class="product-good"><span>${escapeHtml(t(U.goodFor))}</span> ${escapeHtml(good)}</p>
         <div class="product-variants" role="group" aria-label="${escapeHtml(t(U.colorsFor))} ${escapeHtml(name)}">
@@ -133,10 +112,11 @@ function renderProductCard(product) {
         </div>
         <div class="product-footer">
           <span class="product-price"><strong>${fp(activePrice)}</strong></span>
-          <div class="product-actions">
-            <button type="button" class="product-add" data-add="${escapeHtml(product.id)}" aria-label="${escapeHtml(t(U.addLabel))} ${escapeHtml(name)}" title="${escapeHtml(t(U.addLabel))}">${ICONS.plus}</button>
-            <button type="button" class="product-quick" data-quick-order="${escapeHtml(product.id)}" aria-label="${escapeHtml(t(U.order))} ${escapeHtml(name)} ${escapeHtml(t(U.orderAria))}">${ICONS.whatsapp}<span>${escapeHtml(t(U.order))}</span></button>
-          </div>
+          <a class="product-order" href="${escapeHtml(orderHref)}" target="_blank" rel="noopener noreferrer"
+            data-order="${escapeHtml(product.id)}"
+            aria-label="${escapeHtml(t(U.order))} ${escapeHtml(name)} ${escapeHtml(t(U.orderAria))}">
+            ${ICONS.whatsapp}<span>${escapeHtml(t(U.order))}</span>
+          </a>
         </div>
       </div>
     </article>`;
@@ -145,18 +125,15 @@ function renderProductCard(product) {
 const heroProduct = (slide) => PR.find((p) => p.id === slide.productId) || PR[0];
 
 function renderHeroSlides() {
-  return HS.map((s, i) => {
-    const p = heroProduct(s);
-    return `
-      <div class="hero-slide${i === 0 ? ' is-active' : ''}" data-slide="${i}" role="group" aria-roledescription="diapositive" aria-label="${escapeHtml(p.name && t(p.name))} ${escapeHtml(t(U.slideOf))} ${HS.length}" aria-hidden="${i !== 0}">
+  return HS.map((s, i) => `
+      <div class="hero-slide${i === 0 ? ' is-active' : ''}" data-slide="${i}" role="group" aria-roledescription="diapositive" aria-label="${escapeHtml(t(heroProduct(s).name))} ${escapeHtml(t(U.slideOf))} ${HS.length}" aria-hidden="${i !== 0}">
         <span class="hero-kicker">${escapeHtml(t(s.kicker))}</span>
         <h2 class="hero-title">
           <span class="h-line"><span class="h-line-in">${escapeHtml(t(s.titleA))}</span></span>
           <span class="h-line"><span class="h-line-in">${t(s.titleB)}</span></span>
         </h2>
         <p class="hero-desc">${escapeHtml(t(s.text))}</p>
-      </div>`;
-  }).join('');
+      </div>`).join('');
 }
 
 function renderHeroBgs() {
@@ -173,6 +150,7 @@ function buildApp() {
   const langBtn = getLang() === 'ar' ? 'FR' : 'ع';
   return `
     <header class="site-header" id="siteHeader">
+      <div class="demo-bar" role="note">${escapeHtml(t(U.demoTop))}</div>
       <div class="nav-pill">
         <a href="#accueil" class="brand-link" aria-label="${escapeHtml(t(B.name))} · ${escapeHtml(t(U.seeCollection))}">
           <img src="./logo.svg" alt="${escapeHtml(t(B.name))}" class="brand-logo" width="186" height="40" />
@@ -185,11 +163,6 @@ function buildApp() {
         </nav>
         <div class="header-actions">
           <button type="button" class="lang-switch" data-lang-switch aria-label="${escapeHtml(t(U.langSwitchLabel))}">${langBtn}</button>
-          <button type="button" class="bag-btn" id="openDrawerBtn" aria-label="${escapeHtml(t(U.bagAria))}">
-            ${ICONS.bag}
-            <span class="bag-label">${escapeHtml(t(U.selection))}</span>
-            <span class="bag-count" id="bagCount">0</span>
-          </button>
           <button type="button" class="menu-toggle" id="menuToggle" aria-label="${escapeHtml(t(U.menu))}" aria-expanded="false">${ICONS.menu}</button>
         </div>
       </div>
@@ -271,49 +244,8 @@ function buildApp() {
               </div>
             </div>
           </div>
-          <div class="rail-viewport" id="railViewport">
+          <div class="container">
             <div class="product-grid reveal-group" id="productGrid">${PR.map(renderProductCard).join('')}</div>
-          </div>
-          <div class="rail-hint" aria-hidden="true">
-            <span class="rail-hint-line"><span></span></span>
-            <span>${escapeHtml(t(U.railHint))}</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="matiere" id="matiere">
-        <div class="matiere-pin" id="matierePin">
-          <div class="container matiere-grid">
-            <div class="matiere-copy">
-              <span class="eyebrow eyebrow-dark">${escapeHtml(t(SEC.matiere.eyebrow))}</span>
-              <div class="matiere-words" id="matiereWords">
-                ${M.words.map((w, i) => `
-                  <h2 class="matiere-word${i === 0 ? ' is-active' : ''}" data-at="${M.wordAt[i]}">
-                    <span class="mw-a">${escapeHtml(t(w.a))}</span>
-                  </h2>`).join('')}
-              </div>
-              <ol class="matiere-list">
-                ${M.callouts.map((c, i) => `
-                  <li class="matiere-item" data-at="${c.at}">
-                    <span class="matiere-item-num">0${i + 1}</span>
-                    <div>
-                      <h3 class="matiere-item-title">${escapeHtml(t(c.title))}</h3>
-                      <p class="matiere-item-text">${escapeHtml(t(c.text))}</p>
-                    </div>
-                  </li>`).join('')}
-              </ol>
-              <div class="matiere-progress" aria-hidden="true"><span></span></div>
-            </div>
-            <div class="matiere-visual">
-              <figure class="matiere-photo">
-                <img src="./${escapeHtml(M.image)}" alt="${escapeHtml(t(M.alt))}" loading="lazy" decoding="async" />
-              </figure>
-              ${M.callouts.map((c) => `
-                <div class="hotspot${c.side === 'left' ? ' hotspot--left' : ''}" data-at="${c.at}" style="--hx:${c.x}%; --hy:${c.y}%;">
-                  <span class="hotspot-dot" aria-hidden="true"></span>
-                  <span class="hotspot-label">${escapeHtml(t(c.label))}</span>
-                </div>`).join('')}
-            </div>
           </div>
         </div>
       </section>
@@ -412,21 +344,6 @@ function buildApp() {
           </article>`).join('')}
       </section>
 
-      <section class="tagline" id="tagline">
-        <div class="container">
-          <span class="eyebrow tagline-eyebrow">${escapeHtml(t(TG.eyebrow))}</span>
-          <p class="tagline-text" id="taglineText">${t(TG.html)}</p>
-          <div class="uses reveal-group">
-            ${TG.uses.map((u) => `
-              <article class="use reveal-wipe">
-                <h3 class="use-title">${escapeHtml(t(u.title))}</h3>
-                <p class="use-text">${escapeHtml(t(u.text))}</p>
-              </article>`).join('')}
-          </div>
-        </div>
-      </section>
-
-
       <section class="order" id="commander">
         <div class="container order-grid">
           <div class="order-copy">
@@ -435,7 +352,7 @@ function buildApp() {
             <p class="order-text">${escapeHtml(t(SEC.order.text))}</p>
           </div>
           <ol class="order-steps">
-            ${OS.map((s, i) => `
+            ${D.ORDER_STEPS.map((s, i) => `
               <li class="order-row reveal-up">
                 <span class="order-num">${i + 1}</span>
                 <p>${escapeHtml(t(s.text))}</p>
@@ -445,10 +362,15 @@ function buildApp() {
             <a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
               ${ICONS.whatsapp}<span>${escapeHtml(t(U.orderWhatsApp))}</span>
             </a>
-            <span class="order-phone">
-              <span>${escapeHtml(B.whatsappDisplay)}</span>
-              ${B.isDemoNumber ? `<span class="demo-pill">${escapeHtml(t(U.demoPill))}</span>` : ''}
-            </span>
+            <div class="order-info">
+              <p>${escapeHtml(t(POLICY.deliveryFee))}</p>
+              <p>${escapeHtml(t(POLICY.exchange))}</p>
+              <p>${escapeHtml(t(POLICY.readySizes))}</p>
+            </div>
+            <p class="order-phone">
+              <span class="order-phone-num" dir="ltr">${escapeHtml(B.whatsappDisplay)}</span>
+              ${B.isDemoNumber ? `<span class="demo-line">${escapeHtml(t(U.demoPillNote))}</span>` : ''}
+            </p>
           </div>
         </div>
       </section>
@@ -496,7 +418,10 @@ function buildApp() {
             <ul class="footer-list">
               <li>${escapeHtml(t(B.address))}</li>
               <li><a href="mailto:${escapeHtml(B.email)}">${escapeHtml(B.email)}</a></li>
-              <li><a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer">${getLang() === 'ar' ? 'واتساب:' : 'WhatsApp :'} ${escapeHtml(B.whatsappDisplay)}</a></li>
+              <li class="footer-phone">
+                <a href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer">${escapeHtml(B.whatsappDisplay)}</a>
+                ${B.isDemoNumber ? `<span class="footer-demo">${escapeHtml(t(U.demoPillNote))}</span>` : ''}
+              </li>
               <li>${escapeHtml(t(SEC.footer.hours))}</li>
             </ul>
           </div>
@@ -519,39 +444,15 @@ function buildApp() {
       <div class="modal-grid" id="modalContent"></div>
     </div>
 
-    <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="${escapeHtml(t(U.drawerTitle))}" aria-hidden="true">
-      <div class="drawer-header">
-        <h2 class="drawer-title">${escapeHtml(t(U.drawerTitle))}</h2>
-        <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="${escapeHtml(t(U.close))} ${escapeHtml(t(U.selection))}">${ICONS.close}</button>
-      </div>
-      <div class="drawer-items" id="drawerItems"></div>
-      <div class="drawer-footer">
-        <div class="drawer-fields">
-          <input type="text" class="field" id="clientName" placeholder="${escapeHtml(t(U.nameField))}" autocomplete="name" />
-          <input type="text" class="field" id="clientCity" placeholder="${escapeHtml(t(U.cityField))}" autocomplete="address-level2" />
-        </div>
-        <div class="drawer-total">
-          <span>${escapeHtml(t(U.total))}</span>
-          <strong id="drawerTotal">0 DH</strong>
-        </div>
-        <button type="button" class="btn btn-gold" id="checkoutWhatsApp" style="width: 100%;">
-          ${ICONS.whatsapp}<span>${escapeHtml(t(U.sendOrder))}</span>
-        </button>
-      </div>
-    </aside>
-
     <a class="wa-float" id="waFloat" href="${bwu(defaultWaMsg)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t(U.orderWhatsApp))}">
       ${ICONS.whatsapp}
       <span class="wa-float-label">${escapeHtml(t(U.order))}</span>
-      <span class="wa-float-count" id="waFloatCount" hidden>0</span>
     </a>
 
     <a class="agency-pill" id="agencyPill" href="https://wa.me/${escapeHtml(B.agencyWhatsappRaw)}?text=${encodeURIComponent(D.AGENCY_MESSAGE)}" target="_blank" rel="noopener noreferrer">
       <span class="agency-pill-dot" aria-hidden="true"></span>
       <span class="agency-pill-label">${escapeHtml(t(U.agencyLabel))}</span>
     </a>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   `;
 }
 
@@ -562,37 +463,17 @@ let header = document.getElementById('siteHeader');
 let menuToggle = document.getElementById('menuToggle');
 let mobileMenu = document.getElementById('mobileMenu');
 let productGrid = document.getElementById('productGrid');
-let bagCount = document.getElementById('bagCount');
 let backdrop = document.getElementById('backdrop');
 let modal = document.getElementById('productModal');
 let modalContent = document.getElementById('modalContent');
-let drawer = document.getElementById('cartDrawer');
-let drawerItems = document.getElementById('drawerItems');
-let drawerTotal = document.getElementById('drawerTotal');
-let toast = document.getElementById('toast');
 let waFloat = document.getElementById('waFloat');
-let waFloatCount = document.getElementById('waFloatCount');
 
-let heroSlider = null;
 let footerIO = null;
-let toastTimer = 0;
-function showToast(msg) { toast.textContent = msg; toast.classList.add('is-show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2400); }
 
 /* ----------------------------------------------------- Navigation & menu mobile */
 const onScrollHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 28);
 onScrollHeader();
 window.addEventListener('scroll', onScrollHeader, { passive: true });
-
-function closeAllOverlays() {
-  modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
-  drawer.classList.remove('is-open'); drawer.setAttribute('aria-hidden', 'true');
-  backdrop.classList.remove('is-open'); document.body.style.overflow = '';
-}
-function syncBackdrop() {
-  const anyOpen = modal.classList.contains('is-open') || drawer.classList.contains('is-open');
-  backdrop.classList.toggle('is-open', anyOpen);
-  document.body.style.overflow = anyOpen ? 'hidden' : '';
-}
 
 menuToggle.addEventListener('click', () => {
   const open = mobileMenu.classList.toggle('is-open');
@@ -613,7 +494,6 @@ document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
     const next = getLang() === 'ar' ? 'fr' : 'ar';
     setLang(next);
     applyDir();
-    // rebuild page
     location.reload();
   });
 });
@@ -631,7 +511,7 @@ function updateHeroSlide(index) {
   const price = document.getElementById('heroBadgePrice'); if (price) price.textContent = fp(product.price);
 }
 
-heroSlider = initHeroSlider({ hero: document.querySelector('.hero'), root: document.getElementById('heroRotator'), onChange: updateHeroSlide });
+initHeroSlider({ hero: document.querySelector('.hero'), root: document.getElementById('heroRotator'), onChange: updateHeroSlide });
 
 /* Le bouton WhatsApp flottant s'efface quand le pied de page entre à l'écran */
 const siteFooter = document.querySelector('.site-footer');
@@ -657,6 +537,8 @@ function applyVariantToCard(card, product, index) {
   if (descEl) descEl.textContent = t(variant.shortDesc || product.shortDesc);
   const media = card.querySelector('.product-media');
   if (media) media.setAttribute('aria-label', `${t(U.quickView)} ${t(product.name)} · ${t(variant.name)}`);
+  const orderLink = card.querySelector('.product-order');
+  if (orderLink) orderLink.href = bwu(productOrderMessage(product, variant));
   const fab = t(variant.fabric || product.fabric);
   if (img) img.alt = `${t(product.name)}, ${fab}`;
 }
@@ -685,141 +567,25 @@ document.querySelectorAll('[data-filter]').forEach((btn) => {
 
 productGrid.addEventListener('click', (e) => {
   const swatchBtn = e.target.closest('[data-swatch]');
-  if (swatchBtn) {
-    const productId = swatchBtn.dataset.swatch;
-    const index = Number(swatchBtn.dataset.index);
-    const product = PR.find((p) => p.id === productId);
-    if (!product) return;
-    state.selectedVariant[productId] = index;
-    const card = swatchBtn.closest('.product-card');
-    card.querySelectorAll('.swatch').forEach((s, i) => {
-      s.classList.toggle('is-active', i === index);
-      s.setAttribute('aria-pressed', String(i === index));
-    });
-    const label = card.querySelector('.variant-name');
-    if (label) label.textContent = t(product.variants[index].name);
-    applyVariantToCard(card, product, index);
-    return;
-  }
-  const quickBtn = e.target.closest('[data-quick-order]');
-  if (quickBtn) {
-    const productId = quickBtn.dataset.quickOrder;
-    const product = PR.find((p) => p.id === productId);
-    if (!product) return;
-    const variant = product.variants[state.selectedVariant[productId] ?? 0] || product.variants[0];
-    addToCart(product, variant, 'M');
-  }
-  const addBtn = e.target.closest('[data-add]');
-  if (addBtn) {
-    const productId = addBtn.dataset.add;
-    const product = PR.find((p) => p.id === productId);
-    if (!product) return;
-    const variant = product.variants[state.selectedVariant[productId] ?? 0] || product.variants[0];
-    addToCart(product, variant, 'M');
-    return;
-  }
-  const modalTrigger = e.target.closest('[data-open-modal]');
-  if (modalTrigger) openProductModal(modalTrigger.dataset.openModal);
+  if (!swatchBtn) return;
+  const productId = swatchBtn.dataset.swatch;
+  const index = Number(swatchBtn.dataset.index);
+  const product = PR.find((p) => p.id === productId);
+  if (!product) return;
+  state.selectedVariant[productId] = index;
+  const card = swatchBtn.closest('.product-card');
+  applyVariantToCard(card, product, index);
 });
 
 productGrid.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const trigger = e.target.closest('[data-open-modal]');
-  if (trigger) { e.preventDefault(); openProductModal(trigger.dataset.openModal); }
+  if (trigger) { e.preventDefault(); openProductModal(trigger.dataset.openModal, { reset: true }); }
 });
-
-function buildSelectionMessage(clientName = '', clientCity = '') {
-  const total = state.cart.reduce((sum, i) => sum + i.qty * i.price, 0);
-  const comma = getLang() === 'ar' ? '، ' : ', ';
-  const colon = getLang() === 'ar' ? ': ' : ' : ';
-  const lines = [
-    `${t({ fr: 'Bonjour', ar: 'السلام عليكم' })} ${t(B.name)}${comma}${t({ fr: 'je veux passer cette commande :', ar: 'أريد تقديم هذا الطلب:' })}`,
-    '',
-    ...state.cart.map((i) => `• ${i.qty}× ${i.name}${colon}${i.variant} (${t(U.sizeLabel)} ${i.size})${comma}${fp(i.price * i.qty)}`),
-    '',
-    `${t({ fr: 'Total estimé', ar: 'المجموع التقريبي' })}${colon}${fp(total)}`,
-  ];
-  if (clientName) lines.push(`${t({ fr: 'Nom', ar: 'الاسم' })}${colon}${clientName}`);
-  if (clientCity) lines.push(`${t({ fr: 'Ville', ar: 'المدينة' })}${colon}${clientCity}`);
-  lines.push(t({ fr: 'Paiement à la livraison.', ar: 'الدفع عند التوصيل.' }));
-  return lines.join('\n');
-}
-
-function renderCart() {
-  const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
-  const total = state.cart.reduce((sum, i) => sum + i.qty * i.price, 0);
-  bagCount.textContent = String(count);
-  drawerTotal.textContent = fp(total);
-  if (waFloat) {
-    if (count > 0) {
-      waFloat.href = bwu(buildSelectionMessage());
-      if (waFloatCount) { waFloatCount.hidden = false; waFloatCount.textContent = String(count); }
-    } else {
-      waFloat.href = bwu(defaultWaMsg);
-      if (waFloatCount) waFloatCount.hidden = true;
-    }
-  }
-  if (state.cart.length === 0) {
-    drawerItems.innerHTML = `<div class="drawer-empty"><p>${escapeHtml(t(U.drawerEmpty))}</p><a href="#collection" class="btn btn-outline" id="emptyGoCollection">${escapeHtml(t(U.goCollection))}</a></div>`;
-    drawerItems.querySelector('#emptyGoCollection')?.addEventListener('click', closeAllOverlays);
-    return;
-  }
-  drawerItems.innerHTML = state.cart.map((item, idx) => `
-    <div class="cart-item">
-      <img src="./${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />
-      <div class="cart-item-info">
-        <span class="cart-item-name">${escapeHtml(item.name)}</span>
-        <span class="cart-item-meta">${escapeHtml(item.variant)} · ${escapeHtml(t(U.sizeLabel))} ${escapeHtml(item.size)}</span>
-        <span class="cart-item-price">${fp(item.price * item.qty)}</span>
-        <div class="qty-ctrl">
-          <button type="button" class="qty-btn" data-qty-dec="${idx}" aria-label="${escapeHtml(t(U.decrease))}">−</button>
-          <span>${item.qty}</span>
-          <button type="button" class="qty-btn" data-qty-inc="${idx}" aria-label="${escapeHtml(t(U.increase))}">+</button>
-        </div>
-      </div>
-      <button type="button" class="cart-remove" data-remove="${idx}" aria-label="${escapeHtml(t(U.remove))}">${escapeHtml(t(U.remove))}</button>
-    </div>`).join('');
-
-  drawerItems.querySelectorAll('[data-qty-dec]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const i = Number(btn.dataset.qtyDec);
-      if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
-      saveCart(); renderCart();
-    });
-  });
-  drawerItems.querySelectorAll('[data-qty-inc]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const i = Number(btn.dataset.qtyInc);
-      state.cart[i].qty += 1;
-      saveCart(); renderCart();
-    });
-  });
-  drawerItems.querySelectorAll('[data-remove]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.cart.splice(Number(btn.dataset.remove), 1);
-      saveCart(); renderCart();
-    });
-  });
-}
-
-function openDrawer() { drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden', 'false'); syncBackdrop(); }
-document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
-document.getElementById('closeDrawerBtn').addEventListener('click', closeAllOverlays);
-backdrop.addEventListener('click', closeAllOverlays);
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllOverlays(); });
-
-document.getElementById('checkoutWhatsApp').addEventListener('click', () => {
-  if (state.cart.length === 0) { showToast(t(U.emptyToast)); return; }
-  const clientName = document.getElementById('clientName').value.trim();
-  const clientCity = document.getElementById('clientCity').value.trim();
-  window.open(bwu(buildSelectionMessage(clientName, clientCity)), '_blank', 'noopener,noreferrer');
-});
-
-renderCart();
 
 /* ----------------------------------------------------- Entrée du hero + motion global */
 function playHeroIntro() {
-  if (reduceMotion) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const active = '.hero-slide.is-active';
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.from('.hero-kicker', { opacity: 0, y: 12, duration: 0.7 }, 0.1)
@@ -832,12 +598,26 @@ function playHeroIntro() {
 
 playHeroIntro();
 initMotion();
-if (!document.documentElement.classList.contains("has-motion") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.documentElement.classList.add("has-motion");
-}
 
 /* ------------------------------------------ Panneau produit (une seule implémentation) */
 const SIZES_FR = ['S', 'M', 'L', 'XL'];
+
+function sizeChartHTML(product) {
+  const chart = product.id === 'babouche-fassi' ? SIZE_CHART.shoe : SIZE_CHART.garment;
+  return `
+    <div class="size-chart-wrap">
+      <div class="option-label">${escapeHtml(t(U.sizeGuide))}</div>
+      <table class="size-chart">
+        <thead>
+          <tr>${chart.head.map((h) => `<th scope="col">${escapeHtml(t(h))}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${chart.rows.map((row) => `<tr>${row.map((cell) => `<td${/[0-9]/.test(cell) ? ' dir="ltr"' : ''}>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
+        </tbody>
+      </table>
+      <p class="size-chart-note">${escapeHtml(t(U.sizeGuideNote))}</p>
+    </div>`;
+}
 
 function productModalHTML(product) {
   const vIdx = state.selectedVariant[product.id] ?? 0;
@@ -846,7 +626,9 @@ function productModalHTML(product) {
   const price = activeVar.price ?? product.price;
   const desc = activeVar.shortDesc || product.shortDesc;
   const size = state.modalSize || 'M';
+  const qty = state.modalQty || 1;
   const sizes = (product.sizes && product.sizes.fr) || SIZES_FR;
+  const orderHref = bwu(productOrderMessage(product, activeVar, { size, qty }));
   return `
     <div class="modal-media">
       <img src="./${escapeHtml(img)}" alt="${escapeHtml(t(product.name))} · ${escapeHtml(t(activeVar.name))}" />
@@ -867,81 +649,105 @@ function productModalHTML(product) {
               aria-label="${escapeHtml(t(v.name))}"></button>`).join('')}
         </div>
       </div>
-      <div>
-        <div class="option-label">${escapeHtml(t(U.sizeLabel))}</div>
-        <div class="size-grid">
-          ${sizes.map((s) => `<button type="button" class="size-btn ${s === size ? 'is-active' : ''}" data-modal-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('')}
+      <div class="modal-size-area">
+        <div>
+          <div class="option-label">${escapeHtml(t(U.sizeLabel))}</div>
+          <div class="size-grid">
+            ${sizes.map((s) => `<button type="button" class="size-btn ${s === size ? 'is-active' : ''}" data-modal-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('')}
+          </div>
+        </div>
+        ${sizeChartHTML(product)}
+      </div>
+      <div class="modal-qty-row">
+        <div class="option-label">${escapeHtml(t(U.qtyLabel))}</div>
+        <div class="qty-ctrl">
+          <button type="button" class="qty-btn" data-modal-qty-dec aria-label="${escapeHtml(t(U.decrease))}">−</button>
+          <span class="qty-val">${qty}</span>
+          <button type="button" class="qty-btn" data-modal-qty-inc aria-label="${escapeHtml(t(U.increase))}">+</button>
         </div>
       </div>
-      <button type="button" class="btn btn-solid" data-modal-add>${escapeHtml(t(U.addLabel))}</button>
+      <ul class="modal-policy">
+        <li>${escapeHtml(t(POLICY.deliveryFee))}</li>
+        <li>${escapeHtml(t(POLICY.exchange))}</li>
+        <li>${escapeHtml(t(POLICY.readySizes))}</li>
+      </ul>
+      <a class="btn btn-solid modal-order" href="${escapeHtml(orderHref)}" target="_blank" rel="noopener noreferrer">
+        ${ICONS.whatsapp}<span>${escapeHtml(t(U.orderWhatsApp))}</span>
+      </a>
     </div>`;
 }
 
-function openProductModal(productId) {
+function openProductModal(productId, { reset = false } = {}) {
   const product = PR.find((p) => p.id === productId);
-  const modal = document.getElementById('productModal');
+  const modalEl = document.getElementById('productModal');
   const content = document.getElementById('modalContent');
-  if (!product || !modal || !content) return;
+  if (!product || !modalEl || !content) return;
+  if (reset || state.modalProductId !== productId) {
+    state.modalSize = 'M';
+    state.modalQty = 1;
+  }
   state.modalProductId = productId;
-  if (!state.modalSize) state.modalSize = 'M';
   content.innerHTML = productModalHTML(product);
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden', 'false');
+  modalEl.classList.add('is-open');
+  modalEl.setAttribute('aria-hidden', 'false');
   const bd = document.getElementById('backdrop');
   if (bd) bd.classList.add('is-open');
   document.body.style.overflow = 'hidden';
 }
 
 function closeProductModal() {
-  const modal = document.getElementById('productModal');
-  if (modal) {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+  const modalEl = document.getElementById('productModal');
+  if (modalEl) {
+    modalEl.classList.remove('is-open');
+    modalEl.setAttribute('aria-hidden', 'true');
   }
   const bd = document.getElementById('backdrop');
   if (bd) bd.classList.remove('is-open');
   document.body.style.overflow = '';
 }
 
-/* Un seul écouteur délégué : ouverture, couleur, taille, ajout, fermeture */
+/* Un seul écouteur délégué : ouverture, couleur, taille, quantité, fermeture */
 document.addEventListener('click', (e) => {
-  const opener = e.target.closest('[data-open-modal]');
-  if (opener) {
-    e.preventDefault();
-    openProductModal(opener.dataset.openModal);
-    return;
-  }
   if (e.target.closest('#closeModalBtn')) {
     closeProductModal();
     return;
   }
-  const swatch = e.target.closest('[data-modal-swatch]');
-  if (swatch && state.modalProductId) {
-    const vi = Number(swatch.dataset.modalSwatch);
-    state.selectedVariant[state.modalProductId] = vi;
-    const card = productGrid.querySelector(`.product-card[data-id="${state.modalProductId}"]`);
-    const prod = PR.find((p) => p.id === state.modalProductId);
-    if (card && prod) applyVariantToCard(card, prod, vi);
-    openProductModal(state.modalProductId);
+  const opener = e.target.closest('[data-open-modal]');
+  if (opener) {
+    e.preventDefault();
+    openProductModal(opener.dataset.openModal, { reset: true });
     return;
   }
-  const sizeBtn = e.target.closest('[data-modal-size]');
-  if (sizeBtn && state.modalProductId) {
-    state.modalSize = sizeBtn.dataset.modalSize;
-    openProductModal(state.modalProductId);
-    return;
-  }
-  const addBtn = e.target.closest('[data-modal-add]');
-  if (addBtn && state.modalProductId) {
-    const product = PR.find((p) => p.id === state.modalProductId);
-    if (product) {
-      const vi = state.selectedVariant[product.id] ?? 0;
-      const variant = product.variants[vi] || product.variants[0];
-      addToCart(product, variant, state.modalSize || 'M');
-      closeProductModal();
+  if (e.target.closest('#productModal')) {
+    const swatch = e.target.closest('[data-modal-swatch]');
+    if (swatch && state.modalProductId) {
+      const vi = Number(swatch.dataset.modalSwatch);
+      state.selectedVariant[state.modalProductId] = vi;
+      const card = productGrid.querySelector(`.product-card[data-id="${state.modalProductId}"]`);
+      const prod = PR.find((p) => p.id === state.modalProductId);
+      if (card && prod) applyVariantToCard(card, prod, vi);
+      openProductModal(state.modalProductId);
+      return;
+    }
+    const sizeBtn = e.target.closest('[data-modal-size]');
+    if (sizeBtn && state.modalProductId) {
+      state.modalSize = sizeBtn.dataset.modalSize;
+      openProductModal(state.modalProductId);
+      return;
+    }
+    if (e.target.closest('[data-modal-qty-dec]') && state.modalProductId) {
+      state.modalQty = Math.max(1, (state.modalQty || 1) - 1);
+      openProductModal(state.modalProductId);
+      return;
+    }
+    if (e.target.closest('[data-modal-qty-inc]') && state.modalProductId) {
+      state.modalQty = Math.min(20, (state.modalQty || 1) + 1);
+      openProductModal(state.modalProductId);
     }
   }
 });
+
+backdrop.addEventListener('click', closeProductModal);
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {

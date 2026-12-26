@@ -48,7 +48,7 @@
   --text-h3: clamp(1.35rem, 1.8vw, 1.75rem);
   --text-body: 1rem;
   --text-small: 0.875rem;
-  --text-label: 0.8125rem;
+  --text-label: 0.875rem;
 
   /* Espacement (grille de 8 px) */
   --space-1: 8px;
@@ -60,7 +60,9 @@
   --container-max: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
   --section-pad: clamp(64px, 8vw, 112px);
-  --header-h: 72px;
+  --header-bar: 72px;
+  --demo-h: 32px;
+  --header-h: calc(var(--header-bar) + var(--demo-h));
 
   /* Rayons (arches uniquement pour les photos) */
   --radius-sm: 2px;

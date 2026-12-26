@@ -173,6 +173,7 @@ export function revealChildren(group, delay = 0) {
       delay,
       stagger: 0.07,
       ease: 'power3.out',
+      onComplete: () => gsap.set(kids, { clearProps: 'clipPath,opacity,transform' }),
     }
   );
 }
@@ -402,15 +403,10 @@ function setupRail() {
   };
 }
 
-/* Après un changement de filtre : recale le rail et ses mesures */
+/* Après un changement de filtre : recale les mesures */
 export function refreshAfterFilter() {
   if (!initialized) return;
-  const wasInRail =
-    railTrigger && window.scrollY >= railTrigger.start - 1 && window.scrollY <= railTrigger.end + 1;
   ScrollTrigger.refresh();
-  if (wasInRail && railTrigger) {
-    window.scrollTo({ top: Math.round(railTrigger.start) + 2, behavior: 'instant' });
-  }
 }
 
 /* ----------------------------------------------------- Initialisation */
@@ -436,20 +432,5 @@ export function initMotion() {
   document.documentElement.classList.add('has-motion');
   setupReveals();
   setupCounters();
-
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 768px)', () => {
-    // Le rail d'abord : son espacement de pin décale la scène Matière en dessous.
-    const cleanRail = setupRail();
-    const cleanMatiere = setupMatiere();
-    ScrollTrigger.refresh();
-    return () => {
-      cleanMatiere();
-      cleanRail();
-    };
-  });
-
-  // Après les épingles : la tagline est mesurée à sa vraie position.
-  setupTagline();
   ScrollTrigger.refresh();
 }
