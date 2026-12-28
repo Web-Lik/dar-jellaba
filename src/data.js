@@ -1,9 +1,12 @@
 /* ============================================================================
    DAR JELLABA (دار الجلابة) — DONNÉES DE LA BOUTIQUE (AR / FR)
    ----------------------------------------------------------------------------
-   Textes bilingues { fr, ar }. Les prix, produits et le numéro WhatsApp démo
-   ne changent pas. Chaque produit garde la seule couleur qui a une vraie
-   photo (pas de fausses teintes).
+   Textes bilingues { fr, ar }.
+   - Numéro des commandes produit : numéro de démonstration +212 600 000 000.
+   - Numéro de la pastille agence Web Lik : +212 630 132 905 (pastille seulement).
+   - Matières : décrites en mots généraux (tissu léger de bonne qualité,
+     broderie fine). Aucune fibre précise ni origine de tissu n'est affirmée.
+   - Livraison 40 DH partout au Maroc, tailles prêtes en 48 ساعة, échange 7 jours.
    ========================================================================== */
 
 import { getLang } from './lang.js';
@@ -20,12 +23,13 @@ export const BRAND = {
     ar: 'فاس، المغرب',
   },
   email: 'bonjour@darjellaba.ma',
-  // Numéro de démonstration (à remplacer par le vrai numéro client)
+  // Numéro de démonstration pour les commandes produit (boutons « اطلب »)
   whatsappRaw: '212600000000',
   whatsappDisplay: '+212 600 000 000',
   isDemoNumber: true,
-  // Numéro WhatsApp de Web Lik (bouton agence)
-  agencyWhatsappRaw: '212619529213',
+  // Numéro WhatsApp de Web Lik : utilisé UNIQUEMENT par la pastille agence
+  agencyWhatsappRaw: '212630132905',
+  agencyWhatsappDisplay: '+212 630 132 905',
   currency: { fr: 'DH', ar: 'د.م.' },
   socials: {
     instagram: 'https://instagram.com/darjellaba.ma',
@@ -39,58 +43,43 @@ export const UI = {
   navCollection: { fr: 'La collection', ar: 'المجموعة' },
   navAtelier: { fr: 'L’atelier', ar: 'الورشة' },
   navOrder: { fr: 'Commander', ar: 'اطلب' },
-  switchLang: { fr: 'FR', ar: 'ع' },
-  switchLangLong: { fr: 'Français', ar: 'العربية' },
-  selection: { fr: 'Sélection', ar: 'السلة' },
-  openSelection: { fr: 'Ouvrir ma sélection', ar: 'افتح السلة' },
   menu: { fr: 'Menu', ar: 'القائمة' },
   close: { fr: 'Fermer', ar: 'إغلاق' },
+  decrease: { fr: 'Diminuer', ar: 'إنقاص' },
+  increase: { fr: 'Augmenter', ar: 'زيادة' },
+  switchLang: { fr: 'FR', ar: 'ع' },
+  switchLangLong: { fr: 'Français', ar: 'العربية' },
   seeCollection: { fr: 'Voir la collection', ar: 'تصفّح المجموعة' },
   orderWhatsApp: { fr: 'Commander sur WhatsApp', ar: 'اطلب على واتساب' },
-  seePieces: { fr: 'Voir les pièces', ar: 'تصفّح القطع' },
   prevPiece: { fr: 'Pièce précédente', ar: 'القطعة السابقة' },
   nextPiece: { fr: 'Pièce suivante', ar: 'القطعة التالية' },
   choosePiece: { fr: 'Choisir une pièce', ar: 'اختر قطعة' },
   heroGroup: { fr: 'Pièces phares', ar: 'قطع مميزة' },
   slideOf: { fr: 'sur', ar: 'من' },
-  scrollCollection: { fr: 'Descendre vers la collection', ar: 'انزل إلى المجموعة' },
-  railHint: { fr: 'Défilez pour parcourir', ar: 'اكتشف المزيد' },
   filterBy: { fr: 'Filtrer par catégorie', ar: 'رشّح حسب الفئة' },
   quickView: { fr: 'Voir la pièce', ar: 'عرض القطعة' },
-  openModal: { fr: 'Voir', ar: 'عرض' },
   colorsFor: { fr: 'Couleurs pour', ar: 'ألوان' },
   colorLabel: { fr: 'Couleur', ar: 'اللون' },
-  chooseColor: { fr: 'Choisissez la couleur', ar: 'اختر اللون' },
   sizeLabel: { fr: 'Taille', ar: 'المقاس' },
   goodFor: { fr: 'Bon pour :', ar: 'صالحة لـ:' },
-  addLabel: { fr: 'Ajouter à ma sélection', ar: 'أضف إلى السلة' },
-  addAria: { fr: 'Ajouter', ar: 'أضف' },
-  addToSelectionAria: { fr: 'à ma sélection', ar: 'للسلة' },
   order: { fr: 'Commander', ar: 'اطلب' },
   orderAria: { fr: 'sur WhatsApp', ar: 'على واتساب' },
-  bagAria: { fr: 'Ouvrir ma sélection', ar: 'افتح سلّتي' },
-  drawerTitle: { fr: 'Ma sélection', ar: 'سلّتي' },
-  drawerEmpty: { fr: 'Votre sélection est vide.', ar: 'سلّتك فارغة.' },
-  goCollection: { fr: 'Voir la collection', ar: 'تصفّح المجموعة' },
-  total: { fr: 'Total estimé', ar: 'المجموع التقريبي' },
-  nameField: { fr: 'Votre nom (optionnel)', ar: 'الاسم (اختياري)' },
-  cityField: { fr: 'Ville (ex. Casablanca)', ar: 'المدينة (مثال: الدار البيضاء)' },
-  sendOrder: { fr: 'Envoyer la commande WhatsApp', ar: 'إرسال الطلب على واتساب' },
-  remove: { fr: 'Retirer', ar: 'إزالة' },
-  decrease: { fr: 'Diminuer', ar: 'إنقاص' },
-  increase: { fr: 'Augmenter', ar: 'زيادة' },
-  demoPill: { fr: 'Numéro de démonstration', ar: 'رقم تجريبي' },
-  demoPillNote: { fr: 'Numéro de démonstration, pas une vraie ligne', ar: 'رقم تجريبي، ليس خطاً حقيقياً' },
   demoTop: { fr: 'Site de démonstration · prix et numéro fictifs', ar: 'موقع تجريبي · الأسعار والرقم غير حقيقية' },
+  cardDelivery: {
+    fr: 'Livraison 40 DH partout au Maroc · tailles prêtes en 48 h',
+    ar: 'التوصيل 40 درهماً في كل المغرب · المقاسات الجاهزة في 48 ساعة',
+  },
   sizeGuide: { fr: 'Guide des tailles (cm)', ar: 'دليل المقاسات (سم)' },
   sizeGuideNote: { fr: 'Mesures indicatives, en centimètres.', ar: 'قياسات إرشادية، بالسنتيمتر.' },
+  guideDress: { fr: 'Djellabas et caftans', ar: 'الجلابات والقفاطين' },
+  guideShoe: { fr: 'Babouches', ar: 'البلغة' },
   qtyLabel: { fr: 'Quantité', ar: 'الكمية' },
   policyDelivery: { fr: 'Livraison', ar: 'التوصيل' },
   policyExchange: { fr: 'Échange', ar: 'التبديل' },
-  addedToast: { fr: 'ajoutée à la sélection', ar: 'أُضيفت إلى السلّة' },
-  emptyToast: { fr: 'Ajoutez d’abord une pièce à votre sélection', ar: 'أضف قطعة إلى السلّة أولاً' },
+  demoPill: { fr: 'Numéro de démonstration', ar: 'رقم تجريبي' },
+  demoPillNote: { fr: 'Numéro de démonstration, pas une vraie ligne', ar: 'رقم تجريبي، ليس خطاً حقيقياً' },
   langSwitchLabel: { fr: 'Basculer en arabe', ar: 'التبديل إلى الفرنسية' },
-  agencyLabel: { fr: 'Tu veux un site comme ça ?', ar: 'بغيتي موقع بحال هادا؟' },
+  agencyLabel: { fr: 'Tu veux un site comme ça ?', ar: 'هل تريد موقعاً مثل هذا؟' },
 };
 
 export const AGENCY_MESSAGE = "Bonjour Web Lik, j'ai vu le site démo Dar Jellaba et je veux un site comme ça.";
@@ -109,7 +98,7 @@ export const SIZES = {
 
 export const MARQUEE_ITEMS = [
   { fr: 'Sfifa et aakad à la main', ar: 'سفيفة وعقاد باليد' },
-  { fr: 'Crêpe de soie, lin lavé, laine marocaine', ar: 'حرير وكتان وصوف مغربي' },
+  { fr: 'Tissu léger, broderie fine', ar: 'قماش خفيف وتطريز ناعم' },
   { fr: 'Atelier dans la médina de Fès', ar: 'الورشة في مدينة فاس' },
   { fr: 'Livraison 48 h pour les tailles prêtes', ar: 'التوصيل في 48 ساعة للمقاسات الجاهزة' },
   { fr: 'Paiement à la livraison', ar: 'الدفع عند التوصيل' },
@@ -122,32 +111,32 @@ export const MARQUEE_ITEMS = [
 export const HERO_SLIDES = [
   {
     productId: 'caftan-safran',
-    kicker: { fr: 'Caftan · Velours de soie', ar: 'قفطان · مخمل الحرير' },
-    titleA: { fr: 'Velours de soie,', ar: 'مخمل الزعفران،' },
+    kicker: { fr: 'Caftan · Broderie fine', ar: 'قفطان · تطريز ناعم' },
+    titleA: { fr: 'Safran,', ar: 'زعفراني،' },
     titleB: { fr: 'brodé <em>main</em>.', ar: 'مطرّز <em>باليد</em>.' },
     text: {
-      fr: 'Velours de soie, broderie maâlem dorée, ceinture tressée assortie.',
-      ar: 'مخمل حرير، تطريز المعلّم بخيط ذهبي، ومضمة مضفورة من نفس القماش.',
+      fr: 'Tissu léger de bonne qualité, broderie fine dorée, ceinture tressée assortie.',
+      ar: 'قماش خفيف جيّد، تطريز ناعم بخيط ذهبي، ومضمة مضفورة من نفس القماش.',
     },
   },
   {
     productId: 'djellaba-femme',
-    kicker: { fr: 'Femme · Crêpe de soie', ar: 'نساء · كريب الحرير' },
+    kicker: { fr: 'Femme · Tissu léger', ar: 'نساء · قماش خفيف' },
     titleA: { fr: 'Bleu,', ar: 'أزرق ماجوريل،' },
     titleB: { fr: 'cousu <em>à Fès</em>.', ar: 'مخيط <em>في فاس</em>.' },
     text: {
-      fr: 'Crêpe de soie, sfifa dorée, aakad noués un par un. Tailles S à XL.',
-      ar: 'كريب حرير، سفيفة ذهبية، وعقاد مربوطة واحداً واحداً. المقاسات من S إلى XL.',
+      fr: 'Tissu léger de bonne qualité, sfifa dorée, aakad noués un par un. Tailles S à XL.',
+      ar: 'قماش خفيف جيّد، سفيفة ذهبية، وعقاد مربوطة واحداً واحداً. المقاسات من S إلى XL.',
     },
   },
   {
     productId: 'djellaba-homme',
-    kicker: { fr: 'Homme · Laine marocaine', ar: 'رجال · صوف مغربي' },
+    kicker: { fr: 'Homme · Broderie fine', ar: 'رجال · تطريز ناعم' },
     titleA: { fr: 'Cèdre,', ar: 'أرز ملكي،' },
-    titleB: { fr: 'laine <em>marocaine</em>.', ar: 'صوف <em>مغربي</em>.' },
+    titleB: { fr: 'tissu <em>léger</em>.', ar: 'قماش <em>خفيف</em>.' },
     text: {
-      fr: 'Laine marocaine peignée, coupe droite, couture main discrète.',
-      ar: 'صوف مغربي ممشط، قصة مستقيمة، وخياطة يد مخفية.',
+      fr: 'Tissu léger de bonne qualité, coupe droite, couture main discrète.',
+      ar: 'قماش خفيف جيّد، قصة مستقيمة، وخياطة يد مخفية.',
     },
   },
 ];
@@ -158,8 +147,8 @@ export const HERO_SLIDES = [
 export const MATIERE = {
   image: 'images/caftan-safran.jpg',
   alt: {
-    fr: 'Caftan Velours Safran porté devant une arche : broderie maâlem dorée sur velours et ceinture tressée',
-    ar: 'قفطان مخمل الزعفران أمام قوس: تطريز المعلّم بالذهبي على المخمل ومضمة مضفورة',
+    fr: 'Caftan safran porté devant une arche : broderie fine dorée sur un tissu léger et ceinture tressée',
+    ar: 'قفطان زعفراني أمام قوس: تطريز ناعم بالذهبي على قماش خفيف ومضمة مضفورة',
   },
   words: [
     { a: { fr: 'Le tissu', ar: 'القماش' }, b: { fr: 'd’abord.', ar: 'أولاً.' } },
@@ -184,10 +173,10 @@ export const MATIERE = {
     {
       id: 'broderie',
       label: { fr: 'Broderie main', ar: 'تطريز يد' },
-      title: { fr: 'Broderie maâlem', ar: 'تطريز المعلّم' },
+      title: { fr: 'Broderie fine', ar: 'تطريز ناعم' },
       text: {
-        fr: 'Motifs brodés main sur velours. Aucun motif passé à la machine.',
-        ar: 'نقوش مطرّزة باليد على المخمل. لا تطريز آلي.',
+        fr: 'Motifs brodés main sur le tissu. Aucun motif passé à la machine.',
+        ar: 'نقوش مطرّزة باليد على القماش. لا تطريز آلي.',
       },
       x: 47,
       y: 53,
@@ -196,11 +185,11 @@ export const MATIERE = {
     },
     {
       id: 'tissu',
-      label: { fr: 'Velours de soie', ar: 'مخمل الحرير' },
-      title: { fr: 'Velours doublé', ar: 'مخمل مبطّن' },
+      label: { fr: 'Tissu léger', ar: 'قماش خفيف' },
+      title: { fr: 'Tissu doublé', ar: 'قماش مبطّن' },
       text: {
-        fr: 'Velours de soie léger, doublé. Tombé souple, porté du matin au soir.',
-        ar: 'مخمل حرير خفيف ومبطّن. ينسدل بالراحة، من الصباح حتى الليل.',
+        fr: 'Tissu léger de bonne qualité, doublé. Tombé souple, porté du matin au soir.',
+        ar: 'قماش خفيف جيّد ومبطّن. ينسدل بالراحة، من الصباح حتى الليل.',
       },
       x: 39,
       y: 71,
@@ -231,21 +220,21 @@ export const PLATE = {
   titleA: { fr: 'Le dessin', ar: 'الرسم' },
   titleB: { fr: 'sous la photo', ar: 'تحت الصورة' },
   text: {
-    fr: 'Djellaba Majorelle en crêpe de soie. Sfifa dorée, quatre aakad noués un à un, broderie du col au poignet. Déplacez le pointeur sur la photo pour découvrir la planche d’atelier.',
-    ar: 'جلابة ماجوريل بكريب الحرير. سفيفة ذهبية، أربعة عقاد مربوطة واحداً واحداً، وتطريز من الرقبة حتى الكُمّ. حرّك المؤشر على الصورة لتكتشف لوحة الورشة.',
+    fr: 'Djellaba Majorelle en tissu léger. Sfifa dorée, quatre aakad noués un à un, broderie fine du col au poignet. Déplacez le pointeur sur la photo pour découvrir la planche d’atelier.',
+    ar: 'جلابة ماجوريل بقماش خفيف. سفيفة ذهبية، أربعة عقاد مربوطة واحداً واحداً، وتطريز ناعم من الرقبة حتى الكُمّ. حرّك المؤشر على الصورة لتكتشف لوحة الورشة.',
   },
   hintFine: { fr: 'Déplacez le pointeur sur la photo', ar: 'حرّك المؤشر على الصورة' },
   hintTouch: { fr: 'Touchez la photo pour voir le dessin', ar: 'المس الصورة لعرض الرسم' },
   toggleOn: { fr: 'Voir le dessin à l’encre', ar: 'عرض الرسم بالحبر' },
   toggleOff: { fr: 'Revoir la photo', ar: 'العودة إلى الصورة' },
-  captionA: { fr: 'Planche 01 · Djellaba Majorelle, crêpe de soie', ar: 'لوحة 01 · جلابة ماجوريل، كريب الحرير' },
+  captionA: { fr: 'Planche 01 · Djellaba Majorelle, tissu léger', ar: 'لوحة 01 · جلابة ماجوريل، قماش خفيف' },
   captionB: { fr: '42 h de travail en moyenne', ar: '42 ساعة عمل في المعدل' },
   alt: {
     fr: 'Djellaba Majorelle bleue portée sous une arche : sfifa dorée, aakad et broderie au col',
     ar: 'جلابة ماجوريل زرقاء تحت قوس: سفيفة ذهبية، عقاد وتطريز في الرقبة',
   },
   meta: [
-    { k: { fr: 'Étoffe', ar: 'القماش' }, v: { fr: 'Crêpe de soie bleu Majorelle', ar: 'كريب حرير أزرق ماجوريل' } },
+    { k: { fr: 'Étoffe', ar: 'القماش' }, v: { fr: 'Tissu léger bleu Majorelle, broderie fine', ar: 'قماش خفيف أزرق ماجوريل، تطريز ناعم' } },
     { k: { fr: 'Finitions', ar: 'التشطيب' }, v: { fr: 'Sfifa dorée, 4 aakad noués main', ar: 'سفيفة ذهبية، 4 عقاد مربوطة باليد' } },
     { k: { fr: 'Broderie', ar: 'التطريز' }, v: { fr: 'Col, plastron, poignets', ar: 'الرقبة، الصدر، الكُمّين' } },
     { k: { fr: 'Tailles', ar: 'المقاسات' }, v: { fr: 'S, M, L, XL, sur-mesure', ar: 'S، M، L، XL، وعلى القياس' } },
@@ -269,17 +258,16 @@ export const STEPS = [
     number: '01',
     title: { fr: 'Le tissu', ar: 'القماش' },
     text: {
-      fr: 'Crêpe de soie pour les femmes, lin lavé pour l’été, laine marocaine peignée pour l’hiver. Trois matières, choisies pour respirer et durer.',
-      ar: 'كريب الحرير للنساء، كتان مغسول للصيف، وصوف مغربي ممشط للشتاء. ثلاث مواد، مختارة لتسمح بالتهوية وتدوم.',
+      fr: 'Un tissu léger de bonne qualité, avec une broderie fine. Choisi pour se porter du matin au soir.',
+      ar: 'قماش خفيف جيّد مع تطريز ناعم. مختار ليُرتدى من الصباح حتى الليل.',
     },
     image: 'images/fabrics.jpg',
     alt: {
-      fr: 'Coupons de lin terre cuite, crêpe ivoire et bleu Majorelle avec galons sfifa et boutons aakad sur pierre',
-      ar: 'قطع كتان بلون الطين، كريب عاجي وأزرق ماجوريل مع شرائط سفيفة وعقاد على الحجر',
+      fr: 'Coupons de tissu terre cuite, ivoire et bleu Majorelle avec galons sfifa et boutons aakad sur pierre',
+      ar: 'قطع قماش بلون الطين، عاجي وأزرق ماجوريل مع شرائط سفيفة وعقاد على الحجر',
     },
     facts: [
-      { value: '3', numeric: 3, suffix: '', label: { fr: 'matières : soie, lin, laine', ar: 'مواد: حرير، كتان، صوف' } },
-      { value: '100', numeric: 100, suffix: '%', label: { fr: 'tissus nobles, doublés ou peignés', ar: 'أقمشة أصلية، مبطّنة أو ممشطة' } },
+      { value: '100', numeric: 100, suffix: '%', label: { fr: 'tissu léger, broderie fine', ar: 'قماش خفيف وتطريز ناعم' } },
     ],
   },
   {
@@ -308,8 +296,8 @@ export const STEPS = [
     },
     image: 'images/djellaba-sable.jpg',
     alt: {
-      fr: 'Homme portant la djellaba Sable de Marrakech en lin pur devant une porte en bois',
-      ar: 'رجل يرتدي جلابة رملية من الكتان الصافي أمام باب خشبي',
+      fr: 'Homme portant la djellaba sable en tissu léger devant une porte en bois',
+      ar: 'رجل يرتدي جلابة رملية بقماش خفيف أمام باب خشبي',
     },
     facts: [
       { value: '48', numeric: 48, suffix: { fr: ' h', ar: ' ساعة' }, label: { fr: 'de livraison pour les tailles prêtes', ar: 'التوصيل للمقاسات الجاهزة' } },
@@ -324,7 +312,7 @@ export const STEPS = [
 export const SECTIONS = {
   collection: {
     eyebrow: { fr: 'La collection', ar: 'المجموعة' },
-    heading: { fr: 'Quatre pièces,<br /><em>matières nobles</em>', ar: 'أربع قطع،<br /><em>مواد نبيلة</em>' },
+    heading: { fr: 'Quatre pièces,<br /><em>broderie fine</em>', ar: 'أربع قطع،<br /><em>تطريز ناعم</em>' },
     lead: {
       fr: 'Prix en dirhams. Tailles S à XL, sur-mesure sur demande. Chaque pièce est contrôlée avant l’envoi.',
       ar: 'الأسعار بالدرهم. المقاسات من S إلى XL، وعلى القياس عند الطلب. تُفحَص كل قطعة قبل الإرسال.',
@@ -352,8 +340,8 @@ export const SECTIONS = {
       ar: 'موقع تجريبي. الأسعار والصور ورقم واتساب غير حقيقية.',
     },
     alt: {
-      fr: 'Djellaba Nacre de Fès en crêpe ivoire portée devant une arche',
-      ar: 'جلابة لؤلؤة فاس بكريب عاجي أمام قوس',
+      fr: 'Djellaba Nacre de Fès en tissu ivoire portée devant une arche',
+      ar: 'جلابة لؤلؤة فاس بقماش عاجي أمام قوس',
     },
   },
   footer: {
@@ -389,8 +377,8 @@ export const ORDER_STEPS = [
   },
   {
     text: {
-      fr: 'La pièce part de Fès. Vous payez à la livraison.',
-      ar: 'تُرسَل القطعة من فاس. تدفع عند التوصيل.',
+      fr: 'La pièce part de Fès. Vous payez à la livraison : 40 DH partout au Maroc.',
+      ar: 'تُرسَل القطعة من فاس. تدفع عند التوصيل: 40 درهماً في كل المغرب.',
     },
   },
 ];
@@ -399,87 +387,89 @@ export const ORDER_STEPS = [
    TAGLINE — phrase révélée mot par mot au scroll + 3 usages
    ========================================================================== */
 export const TAGLINE = {
-  eyebrow: { fr: 'Les matières', ar: 'المواد' },
+  eyebrow: { fr: 'Le tissu', ar: 'القماش' },
   html: {
-    fr: 'Les matières de <em>nos pièces</em>.',
-    ar: 'مواد <em>قطعنا</em>.',
+    fr: 'Le tissu de <em>nos pièces</em>.',
+    ar: 'قماش <em>قطعنا</em>.',
   },
   uses: [
     {
-      title: { fr: 'La soie', ar: 'الحرير' },
+      title: { fr: 'Le tissu', ar: 'القماش' },
       text: {
-        fr: 'Crêpe de soie ou velours de soie : un tombé souple, pour les caftans et les djellabas de fête.',
-        ar: 'كريب الحرير أو مخمل الحرير: انسدال ناعم، للقفاطين وجلابات المناسبات.',
+        fr: 'Un tissu léger, de bonne qualité, au tombé souple. Agréable à porter du matin au soir.',
+        ar: 'قماش خفيف جيّد ينسدل بنعومة. مريح يُرتدى من الصباح حتى الليل.',
       },
     },
     {
-      title: { fr: 'Le lin', ar: 'الكتان' },
+      title: { fr: 'La broderie', ar: 'التطريز' },
       text: {
-        fr: 'Lin lavé ou lin pur : une fibre légère et respirante, utilisée pour les pièces d’été.',
-        ar: 'الكتان المغسول أو الصافي: ليف خفيف يسمح بمرور الهواء، ويُستعمل في قطع الصيف.',
+        fr: 'Une broderie fine, faite main : sfifa dorée au col et aux poignets, aakad noués un par un.',
+        ar: 'تطريز ناعم مصنوع باليد: سفيفة ذهبية عند الرقبة والكُمّين، وعقاد مربوطة واحداً واحداً.',
       },
     },
     {
-      title: { fr: 'La laine', ar: 'الصوف' },
+      title: { fr: 'La finition', ar: 'التشطيب' },
       text: {
-        fr: 'Laine marocaine peignée : chaude et dense, pour les djellabas d’hiver.',
-        ar: 'الصوف المغربي الممشط: دافئ وكثيف، ويُستعمل في جلابات الشتاء.',
+        fr: 'Coupe droite, manches longues, coutures contrôlées avant l’envoi.',
+        ar: 'قصة مستقيمة، أكمام طويلة، وخياطة تُفحَص قبل الإرسال.',
       },
     },
   ],
 };
 
+/* Tissu général des djellabas et caftans (aucune fibre précise affirmée) */
+const SOFT_FABRIC = { fr: 'Tissu léger de bonne qualité, broderie fine', ar: 'قماش خفيف جيّد وتطريز ناعم' };
+
 /* ============================================================================
    CATALOGUE DES PRODUITS
-   Prix en dirhams, inchangés. Une seule couleur par produit : celle de la
-   vraie photo. Pas de fausses teintes.
+   Prix en dirhams. Une seule couleur par produit : celle de la vraie photo.
    ========================================================================== */
 export const PRODUCTS = [
   {
     id: 'djellaba-femme',
     category: 'femme',
     name: { fr: 'Djellaba femme brodée', ar: 'جلابة نسائية مطرّزة' },
-    shortDesc: { fr: 'Crêpe de soie, sfifa dorée, aakad noués un par un.', ar: 'كريب حرير، سفيفة ذهبية، وعقاد مربوطة واحداً واحداً.' },
+    shortDesc: { fr: 'Tissu léger, broderie fine, sfifa dorée et aakad noués main.', ar: 'قماش خفيف، تطريز ناعم، سفيفة ذهبية وعقاد مربوطة باليد.' },
     goodFor: { fr: 'mariages, fêtes de famille, bureau, journées chaudes', ar: 'الأعراس، أعياد العائلة، العمل، والأيام الحارّة' },
     longDesc: {
-      fr: 'Djellabas femme en crêpe de soie, lin lavé, crêpe de soie double face ou mousseline de soie doublée. Sfifa et broderie cousues main à Fès. Coupe droite, manches longues. Tailles S à XL, sur-mesure sur demande.',
-      ar: 'جلابات نسائية من كريب الحرير، الكتان المغسول، كريب الحرير المزدوج أو موسلين الحرير المبطّن. السفيفة والتطريز مخيطان باليد في فاس. قصة مستقيمة وأكمام طويلة. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
+      fr: 'Djellaba femme en tissu léger de bonne qualité, doublé, avec une broderie fine. Sfifa et broderie cousues main à Fès. Coupe droite, manches longues. Tailles S à XL, sur-mesure sur demande.',
+      ar: 'جلابة نسائية من قماش خفيف جيّد ومبطّن، مع تطريز ناعم. السفيفة والتطريز مخيطان باليد في فاس. قصة مستقيمة وأكمام طويلة. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
     },
     price: 690,
     image: 'images/djellaba-majorelle.jpg',
-    fabric: { fr: 'Crêpe de soie', ar: 'كريب الحرير' },
+    fabric: SOFT_FABRIC,
     variants: [
       {
         name: { fr: 'Bleu Majorelle', ar: 'أزرق ماجوريل' },
         hex: '#1E4E8C',
         image: 'images/djellaba-majorelle.jpg',
         price: 690,
-        fabric: { fr: 'Crêpe de soie', ar: 'كريب الحرير' },
-        shortDesc: { fr: 'Crêpe de soie, sfifa dorée, aakad noués un par un.', ar: 'كريب حرير، سفيفة ذهبية، وعقاد مربوطة واحداً واحداً.' },
+        fabric: SOFT_FABRIC,
+        shortDesc: { fr: 'Tissu léger bleu Majorelle, broderie fine, sfifa dorée et aakad noués main.', ar: 'قماش خفيف أزرق ماجوريل، تطريز ناعم، سفيفة ذهبية وعقاد مربوطة باليد.' },
       },
       {
         name: { fr: 'Terre cuite', ar: 'طين مشوي' },
         hex: '#C45A38',
         image: 'images/djellaba-argile.jpg',
         price: 540,
-        fabric: { fr: 'Lin lavé', ar: 'كتان مغسول' },
-        shortDesc: { fr: 'Lin lavé terre cuite, broderie r’bati ton sur ton.', ar: 'كتان مغسول بلون الطين، وتطريز ربطي من نفس اللون.' },
+        fabric: SOFT_FABRIC,
+        shortDesc: { fr: 'Tissu léger terre cuite, broderie fine ton sur ton.', ar: 'قماش خفيف بلون الطين، وتطريز ناعم من نفس اللون.' },
       },
       {
         name: { fr: 'Ivoire nacre', ar: 'عاجي لؤلؤي' },
         hex: '#EFE7DA',
         image: 'images/djellaba-nacre.jpg',
         price: 790,
-        fabric: { fr: 'Crêpe de soie double face', ar: 'كريب حرير مزدوج الوجه' },
-        shortDesc: { fr: 'Crêpe de soie double face ivoire, galon champagne cousu main.', ar: 'كريب حرير مزدوج الوجه عاجي، وشريط شامبانيا مخيط باليد.' },
+        fabric: SOFT_FABRIC,
+        shortDesc: { fr: 'Tissu léger ivoire, broderie fine et galon champagne cousu main.', ar: 'قماش خفيف عاجي، تطريز ناعم وشريط شامبانيا مخيط باليد.' },
       },
       {
         name: { fr: 'Vert olive', ar: 'أخضر زيتوني' },
         hex: '#6F7A5B',
         image: 'images/djellaba-olive.jpg',
         price: 620,
-        fabric: { fr: 'Mousseline de soie doublée', ar: 'موسلين حرير مبطّن' },
-        shortDesc: { fr: 'Mousseline de soie doublée sauge, passementerie argent et or pâle.', ar: 'موسلين حرير مبطّن أخضر ساج، وضفيرة فضة وذهب فاتح.' },
+        fabric: SOFT_FABRIC,
+        shortDesc: { fr: 'Tissu léger vert sauge, broderie fine et passementerie argent et or pâle.', ar: 'قماش خفيف أخضر ساج، تطريز ناعم، وضفيرة فضة وذهب فاتح.' },
       },
     ],
   },
@@ -487,39 +477,39 @@ export const PRODUCTS = [
     id: 'djellaba-homme',
     category: 'homme',
     name: { fr: 'Djellaba homme', ar: 'جلابة رجالية' },
-    shortDesc: { fr: 'Laine marocaine peignée, coupe droite, couture main.', ar: 'صوف مغربي ممشط، قصة مستقيمة، وخياطة يد.' },
+    shortDesc: { fr: 'Tissu léger, coupe droite, couture main.', ar: 'قماش خفيف، قصة مستقيمة، وخياطة يد.' },
     goodFor: { fr: 'quotidien, prière, hiver, grandes occasions', ar: 'كل يوم، الصلاة، الشتاء، والمناسبات الكبيرة' },
     longDesc: {
-      fr: 'Djellabas homme en laine marocaine peignée, lin peigné indigo ou lin pur. Coupe droite, capuche, couture main discrète. Tailles S à XL, sur-mesure sur demande.',
-      ar: 'جلابات رجالية من الصوف المغربي الممشط، أو الكتان الممشط النيلي، أو الكتان الصافي. قصة مستقيمة، وقلنسوة، وخياطة يد مخفية. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
+      fr: 'Djellaba homme en tissu léger de bonne qualité. Coupe droite, capuche, couture main discrète. Tailles S à XL, sur-mesure sur demande.',
+      ar: 'جلابة رجالية من قماش خفيف جيّد. قصة مستقيمة، وقلنسوة، وخياطة يد مخفية. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
     },
     price: 850,
     image: 'images/djellaba-cedre.jpg',
-    fabric: { fr: 'Laine marocaine fine', ar: 'صوف مغربي رقيق' },
+    fabric: SOFT_FABRIC,
     variants: [
       {
         name: { fr: 'Bois de cèdre', ar: 'خشب الأرز' },
         hex: '#6E4730',
         image: 'images/djellaba-cedre.jpg',
         price: 850,
-        fabric: { fr: 'Laine marocaine fine', ar: 'صوف مغربي رقيق' },
-        shortDesc: { fr: 'Laine marocaine peignée, coupe droite, couture main.', ar: 'صوف مغربي ممشط، قصة مستقيمة، وخياطة يد.' },
+        fabric: SOFT_FABRIC,
+        shortDesc: { fr: 'Tissu léger bois de cèdre, coupe droite, couture main.', ar: 'قماش خفيف بلون خشب الأرز، قصة مستقيمة، وخياطة يد.' },
       },
       {
         name: { fr: 'Indigo nuit', ar: 'نيلي ليلي' },
         hex: '#1B355B',
         image: 'images/djellaba-tanger.jpg',
         price: 490,
-        fabric: { fr: 'Lin peigné', ar: 'كتان ممشط' },
-        shortDesc: { fr: 'Lin peigné indigo, sfifa ton sur ton.', ar: 'كتان ممشط نيلي، وسفيفة من نفس اللون.' },
+        fabric: SOFT_FABRIC,
+        shortDesc: { fr: 'Tissu léger indigo, sfifa ton sur ton.', ar: 'قماش خفيف نيلي، وسفيفة من نفس اللون.' },
       },
       {
         name: { fr: 'Sable chaud', ar: 'رملي دافئ' },
         hex: '#D8C4A3',
         image: 'images/djellaba-sable.jpg',
         price: 420,
-        fabric: { fr: 'Lin pur léger', ar: 'كتان صافي خفيف' },
-        shortDesc: { fr: 'Lin pur d’été, passementerie main ton sur ton.', ar: 'كتان صافي للصيف، وضفيرة يد من نفس اللون.' },
+        fabric: SOFT_FABRIC,
+        shortDesc: { fr: 'Tissu léger couleur sable, passementerie main ton sur ton.', ar: 'قماش خفيف بلون الرمل، وضفيرة يد من نفس اللون.' },
       },
     ],
   },
@@ -527,25 +517,31 @@ export const PRODUCTS = [
     id: 'caftan-safran',
     category: 'capsule',
     name: { fr: 'Caftan safran', ar: 'قفطان زعفراني' },
-    shortDesc: { fr: 'Velours de soie safran, broderie maâlem dorée.', ar: 'مخمل حرير زعفراني، وتطريز المعلّم بالذهبي.' },
+    shortDesc: { fr: 'Tissu léger safran, broderie fine dorée.', ar: 'قماش خفيف زعفراني، وتطريز ناعم بالذهبي.' },
     goodFor: { fr: 'henné, mariages, réceptions', ar: 'الحنة، الأعراس، والاستقبالات' },
-    longDesc: { fr: 'Velours de soie couleur safran. Broderie maâlem dorée sur le plastron, les manches et le bas. Ceinture tressée assortie. Tailles S à XL, sur-mesure sur demande.', ar: 'مخمل حرير بلون الزعفران. تطريز المعلّم ذهبي على الصدر والأكمام وأسفل القطعة. مضمة مضفورة من نفس القماش. المقاسات من S إلى XL، وعلى القياس عند الطلب.' },
+    longDesc: {
+      fr: 'Caftan en tissu léger couleur safran. Broderie fine dorée sur le plastron, les manches et le bas. Ceinture tressée assortie. Tailles S à XL, sur-mesure sur demande.',
+      ar: 'قفطان من قماش خفيف بلون الزعفران. تطريز ناعم ذهبي على الصدر والأكمام وأسفل القطعة. مضمة مضفورة من نفس القماش. المقاسات من S إلى XL، وعلى القياس عند الطلب.',
+    },
     price: 1190,
     image: 'images/caftan-safran.jpg',
-    fabric: { fr: 'Velours de soie', ar: 'مخمل الحرير' },
-    variants: [{ name: { fr: 'Or safran', ar: 'ذهبي زعفراني' }, hex: '#C8963E', price: 1190, image: 'images/caftan-safran.jpg' }],
+    fabric: SOFT_FABRIC,
+    variants: [{ name: { fr: 'Or safran', ar: 'ذهبي زعفراني' }, hex: '#C8963E', price: 1190, image: 'images/caftan-safran.jpg', fabric: SOFT_FABRIC }],
   },
   {
     id: 'babouche-fassi',
     category: 'capsule',
     name: { fr: 'Babouches en cuir', ar: 'بلغة جلد' },
-    shortDesc: { fr: 'Cuir pleine fleur cousu main, semelle renforcée.', ar: 'جلد بكامل سماكته مخيط باليد، ونعل مقوى.' },
+    shortDesc: { fr: 'Cuir naturel cousu main, broderie dorée, semelle renforcée.', ar: 'جلد طبيعي مخيط باليد، تطريز ذهبي، ونعل مقوى.' },
     goodFor: { fr: 'maison, mariages, avec un caftan ou une djellaba', ar: 'في البيت، الأعراس، مع قفطان أو جلابة' },
-    longDesc: { fr: 'Cuir pleine fleur cousu main à Fès, broderie dorée sur le dessus, semelle renforcée. Tailles S à XL.', ar: 'جلد بكامل سماكته مخيط باليد في فاس، تطريز ذهبي على الأعلى، ونعل مقوى. المقاسات من S إلى XL.' },
+    longDesc: {
+      fr: 'Babouches en cuir naturel cousues main à Fès, broderie fine dorée sur le dessus, semelle renforcée. Tailles S à XL.',
+      ar: 'بلغة من جلد طبيعي مخيطة باليد في فاس، تطريز ناعم ذهبي على الأعلى، ونعل مقوى. المقاسات من S إلى XL.',
+    },
     price: 350,
     image: 'images/babouche-fassi-card.jpg',
     fullImage: 'images/babouche-fassi.jpg',
-    fabric: { fr: 'Cuir pleine fleur', ar: 'جلد بكامل سماكته' },
+    fabric: { fr: 'Cuir naturel', ar: 'جلد طبيعي' },
     variants: [{ name: { fr: 'Cognac cèdre', ar: 'كونياك بلون الأرز' }, hex: '#9A5A32', price: 350, image: 'images/babouche-fassi-card.jpg' }],
   },
 ];
@@ -563,8 +559,8 @@ export const POLICY = {
     ar: 'التبديل خلال 7 أيام بعد التوصيل، إذا لم تُلبس القطعة وبقيت في تغليفها.',
   },
   readySizes: {
-    fr: 'Livraison en 48 h pour les tailles prêtes uniquement.',
-    ar: 'التوصيل في 48 ساعة للمقاسات الجاهزة فقط.',
+    fr: 'Tailles prêtes : livraison en 48 h.',
+    ar: 'المقاسات الجاهزة: التوصيل في 48 ساعة.',
   },
 };
 
@@ -575,8 +571,8 @@ export const SIZE_CHART = {
   garment: {
     head: [
       { fr: 'Taille', ar: 'المقاس' },
-      { fr: 'Poitrine', ar: 'الصدر' },
-      { fr: 'Longueur', ar: 'الطول' },
+      { fr: 'Poitrine (cm)', ar: 'الصدر (سم)' },
+      { fr: 'Longueur (cm)', ar: 'الطول (سم)' },
     ],
     rows: [
       ['S', '88–92', '132'],
@@ -589,7 +585,7 @@ export const SIZE_CHART = {
     head: [
       { fr: 'Taille', ar: 'المقاس' },
       { fr: 'Pointure', ar: 'النمرة' },
-      { fr: 'Pied', ar: 'القدم' },
+      { fr: 'Pied (cm)', ar: 'القدم (سم)' },
     ],
     rows: [
       ['S', '37–38', '24'],
@@ -605,6 +601,7 @@ export function formatPrice(amount) {
   return (getLang() === 'ar' ? `${n} د.م.` : `${n} DH`);
 }
 
+/* Lien WhatsApp des commandes produit : numéro de démonstration uniquement. */
 export function buildWhatsAppUrl(message) {
   return `https://wa.me/${BRAND.whatsappRaw}?text=${encodeURIComponent(message)}`;
 }
@@ -628,4 +625,3 @@ export function productOrderMessage(product, variant, { size, qty } = {}) {
   lines.push('Paiement à la livraison.');
   return lines.join('\n');
 }
-

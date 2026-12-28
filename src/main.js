@@ -117,6 +117,7 @@ function renderProductCard(product) {
             aria-label="${escapeHtml(t(U.order))} ${escapeHtml(name)} ${escapeHtml(t(U.orderAria))}">
             ${ICONS.whatsapp}<span>${escapeHtml(t(U.order))}</span>
           </a>
+          <p class="product-shipping">${escapeHtml(t(U.cardDelivery))}</p>
         </div>
       </div>
     </article>`;
@@ -364,8 +365,16 @@ function buildApp() {
             </a>
             <div class="order-info">
               <p>${escapeHtml(t(POLICY.deliveryFee))}</p>
-              <p>${escapeHtml(t(POLICY.exchange))}</p>
               <p>${escapeHtml(t(POLICY.readySizes))}</p>
+              <p>${escapeHtml(t(POLICY.exchange))}</p>
+            </div>
+            <div class="order-size-guide">
+              <div class="option-label">${escapeHtml(t(U.sizeGuide))}</div>
+              <div class="order-size-sub">${escapeHtml(t(U.guideDress))}</div>
+              ${chartTableHTML(SIZE_CHART.garment)}
+              <div class="order-size-sub">${escapeHtml(t(U.guideShoe))}</div>
+              ${chartTableHTML(SIZE_CHART.shoe)}
+              <p class="size-chart-note">${escapeHtml(t(U.sizeGuideNote))}</p>
             </div>
             <p class="order-phone">
               <span class="order-phone-num" dir="ltr">${escapeHtml(B.whatsappDisplay)}</span>
@@ -602,11 +611,9 @@ initMotion();
 /* ------------------------------------------ Panneau produit (une seule implémentation) */
 const SIZES_FR = ['S', 'M', 'L', 'XL'];
 
-function sizeChartHTML(product) {
-  const chart = product.id === 'babouche-fassi' ? SIZE_CHART.shoe : SIZE_CHART.garment;
+/* Tableau de mesures (cm) : utilisé dans la fiche produit et près du bouton de commande */
+function chartTableHTML(chart) {
   return `
-    <div class="size-chart-wrap">
-      <div class="option-label">${escapeHtml(t(U.sizeGuide))}</div>
       <table class="size-chart">
         <thead>
           <tr>${chart.head.map((h) => `<th scope="col">${escapeHtml(t(h))}</th>`).join('')}</tr>
@@ -614,7 +621,15 @@ function sizeChartHTML(product) {
         <tbody>
           ${chart.rows.map((row) => `<tr>${row.map((cell) => `<td${/[0-9]/.test(cell) ? ' dir="ltr"' : ''}>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
         </tbody>
-      </table>
+      </table>`;
+}
+
+function sizeChartHTML(product) {
+  const chart = product.id === 'babouche-fassi' ? SIZE_CHART.shoe : SIZE_CHART.garment;
+  return `
+    <div class="size-chart-wrap">
+      <div class="option-label">${escapeHtml(t(U.sizeGuide))}</div>
+      ${chartTableHTML(chart)}
       <p class="size-chart-note">${escapeHtml(t(U.sizeGuideNote))}</p>
     </div>`;
 }
@@ -668,8 +683,8 @@ function productModalHTML(product) {
       </div>
       <ul class="modal-policy">
         <li>${escapeHtml(t(POLICY.deliveryFee))}</li>
-        <li>${escapeHtml(t(POLICY.exchange))}</li>
         <li>${escapeHtml(t(POLICY.readySizes))}</li>
+        <li>${escapeHtml(t(POLICY.exchange))}</li>
       </ul>
       <a class="btn btn-solid modal-order" href="${escapeHtml(orderHref)}" target="_blank" rel="noopener noreferrer">
         ${ICONS.whatsapp}<span>${escapeHtml(t(U.orderWhatsApp))}</span>

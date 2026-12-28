@@ -6,7 +6,7 @@
    ========================================================================== */
 import {
   BRAND, PRODUCTS, MARQUEE_ITEMS, HERO_SLIDES, STEPS, INK_INTRO, SECTIONS,
-  POLICY, PLATE, UI, formatPrice, buildWhatsAppUrl, productOrderMessage,
+  POLICY, PLATE, UI, SIZE_CHART, AGENCY_MESSAGE, formatPrice, buildWhatsAppUrl, productOrderMessage,
 } from './data.js';
 import { LANDSCAPE_SVG } from './inkArt.js';
 
@@ -49,9 +49,18 @@ function productCard(product) {
           <a class="product-order" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ar(UI.order))} ${esc(name)} ${esc(ar(UI.orderAria))}">
             ${WA_ICON}<span>${esc(ar(UI.order))}</span>
           </a>
+          <p class="product-shipping">${esc(ar(UI.cardDelivery))}</p>
         </div>
       </div>
     </article>`;
+}
+
+function chartTable(chart) {
+  return `
+      <table class="size-chart">
+        <thead><tr>${chart.head.map((h) => `<th scope="col">${esc(ar(h))}</th>`).join('')}</tr></thead>
+        <tbody>${chart.rows.map((row) => `<tr>${row.map((cell) => `<td${/[0-9]/.test(cell) ? ' dir="ltr"' : ''}>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>`;
 }
 
 export function renderStaticApp() {
@@ -211,8 +220,16 @@ export function renderStaticApp() {
             <a href="${esc(waDefault)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">${WA_ICON}<span>${esc(ar(UI.orderWhatsApp))}</span></a>
             <div class="order-info">
               <p>${esc(ar(POLICY.deliveryFee))}</p>
-              <p>${esc(ar(POLICY.exchange))}</p>
               <p>${esc(ar(POLICY.readySizes))}</p>
+              <p>${esc(ar(POLICY.exchange))}</p>
+            </div>
+            <div class="order-size-guide">
+              <div class="option-label">${esc(ar(UI.sizeGuide))}</div>
+              <div class="order-size-sub">${esc(ar(UI.guideDress))}</div>
+              ${chartTable(SIZE_CHART.garment)}
+              <div class="order-size-sub">${esc(ar(UI.guideShoe))}</div>
+              ${chartTable(SIZE_CHART.shoe)}
+              <p class="size-chart-note">${esc(ar(UI.sizeGuideNote))}</p>
             </div>
             <p class="order-phone">
               <span class="order-phone-num" dir="ltr">${esc(BRAND.whatsappDisplay)}</span>
@@ -278,7 +295,7 @@ export function renderStaticApp() {
     <a class="wa-float" href="${esc(waDefault)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(ar(UI.orderWhatsApp))}">
       ${WA_ICON}<span class="wa-float-label">${esc(ar(UI.order))}</span>
     </a>
-    <a class="agency-pill" href="https://wa.me/${esc(BRAND.agencyWhatsappRaw)}?text=${encodeURIComponent("Bonjour Web Lik, j'ai vu le site démo Dar Jellaba et je veux un site comme ça.")}" target="_blank" rel="noopener noreferrer">
+    <a class="agency-pill" href="https://wa.me/${esc(BRAND.agencyWhatsappRaw)}?text=${encodeURIComponent(AGENCY_MESSAGE)}" target="_blank" rel="noopener noreferrer">
       <span class="agency-pill-dot" aria-hidden="true"></span>
       <span class="agency-pill-label">${esc(ar(UI.agencyLabel))}</span>
     </a>`;

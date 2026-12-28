@@ -1002,6 +1002,14 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
+.product-shipping {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 .rail-hint {
   display: none;
 }
@@ -2087,6 +2095,45 @@ h1, h2, h3, h4 {
   font-size: var(--text-small);
   color: var(--on-dark-soft);
   line-height: 1.7;
+}
+
+.order-size-guide {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.order-size-guide .option-label {
+  color: var(--on-dark-soft);
+  margin-bottom: 2px;
+}
+
+.order-size-sub {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  color: var(--on-dark-muted);
+  margin-top: 6px;
+}
+
+.order-size-guide .size-chart {
+  color: var(--on-dark);
+}
+
+.order-size-guide .size-chart th {
+  color: var(--on-dark-muted);
+}
+
+.order-size-guide .size-chart th,
+.order-size-guide .size-chart td {
+  border-bottom-color: var(--line-dark);
+}
+
+.order-size-guide .size-chart-note {
+  color: var(--on-dark-muted);
+  margin-top: 8px;
 }
 
 .order-phone {
